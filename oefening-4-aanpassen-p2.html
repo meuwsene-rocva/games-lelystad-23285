@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefening 4 · Beredeneerd doel &amp; overdracht als P2 — MBO College Lelystad · KD 23285</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23D84000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3EPW%3C/text%3E%3C/svg%3E">
-
 <style>
 /* MBO College Lelystad - KD 23285 Pedagogisch Werk - Cockpit & Rich SVG Styles (v2.0) */
 :root {
@@ -1122,40 +1121,82 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
 
 </script>
 <script>
-/* Oefening 4 (v3.0): Beredeneerd aangepast doel & overdracht - Rol P2 (25697, P2-K1-W7, KD p. 28-29) */
+/* Oefening 4 (Ronde 3 · v4.0): Beredeneerd aangepast doel, voorziening bijstellen & overdracht - Rol P2 (25697, P2-K1-W7, KD p. 28-29)
+   - Stap 1: Onderscheid observeren vs. diagnosticeren + kiezen van 2 plausibele pedagogische interpretaties (werkhypotheses)
+   - Stap 2: Beredeneerd aangepast tussendoel in de zone van naaste ontwikkeling + keuzeruimte + evaluatie op betrokkenheid
+   - Stap 3: Direct in de SVG-speelruimte 4 voorzieningen aanpassen (elk met 3 standjes incl. minder passende/onveilige keuzes),
+             waarneembaar effect op deelname & inclusie volgen via 'Observeer effect in speelgroep' en gericht bijstellen!
+   - Stap 4: 4-taken P1/P2-taakverdeling & AVG-veilige overdracht met evaluatie van de geteste voorziening.
+*/
 (function (global) {
   'use strict';
   var U = global.KD23285;
 
   var TERMS = {
+    hypothese: { label: 'Observeren vs. diagnosticeren', desc: 'Een P2 (25697) observeert feitelijk en toetst plausibele pedagogische werkhypotheses in de praktijk — zonder medische diagnoses of labels te stellen.' },
     zno: { label: 'Zone van naaste ontwikkeling', desc: 'Net één haalbare stap boven wat het kind zelfstandig kan, met gerichte visuele of sociale steun.' },
-    ve: { label: 'VE-interventie', desc: 'Voorschoolse Educatie: doelgericht spelen in kleine groep met voorwerpen/pictogrammen en eigen kindkeuze.' },
-    p2rol: { label: 'Rol P2 (25697)', desc: 'Analyseert herhaalde stagnatie zonder medische diagnose, stelt een beredeneerd tussendoel op, coördineert met P1 en draagt AVG-veilig over.' }
+    ve: { label: 'VE-voorziening bijstellen', desc: 'Fysieke en pedagogische aanpassing in de speelruimte testen, effect op deelname observeren en gericht bijstellen.' },
+    p2rol: { label: 'Rol P2 (25697)', desc: 'Analyseert herhaalde stagnatie zonder diagnose, stelt een beredeneerd tussendoel op, test aanpassingen, coördineert met P1 en draagt AVG-veilig over.' }
   };
 
-  var VE_ITEMS = [
-    { id: 'smallGroup', label: 'Kleine VE-tafel (3 stoelen)', ok: true },
-    { id: 'calmWall', label: 'Kamerscherm / rustige wand achter zitplek', ok: true },
-    { id: 'visuals', label: 'Pictogram-stappenkaarten (1–2)', ok: true },
-    { id: 'basket', label: 'Keuzemandje met tastbare voorwerpen', ok: true },
-    { id: 'timer', label: 'Grote aftelklok op het midden van tafel', ok: false },
-    { id: 'worksheets', label: 'Extra werkbladen met opdrachten op tafel', ok: false }
+  var PROVISIONS = [
+    {
+      key: 'wall',
+      title: '1. Rugdekking & zicht',
+      opts: [
+        { id: 'open', label: 'Open looproute' },
+        { id: 'screen', label: 'Kamerscherm 110 cm' },
+        { id: 'booth', label: 'Hoog gesloten hokje' }
+      ]
+    },
+    {
+      key: 'table',
+      title: '2. Groepsopstelling',
+      opts: [
+        { id: 'large', label: 'Grote kring (10)' },
+        { id: 'small', label: 'VE-tafel (3 kinderen)' },
+        { id: 'hall', label: '1-op-1 op de gang' }
+      ]
+    },
+    {
+      key: 'support',
+      title: '3. Spel- & taalsteun',
+      opts: [
+        { id: 'verbal', label: 'Alleen mondeling' },
+        { id: 'visuals', label: 'Pictogrammen (1–2)' },
+        { id: 'timer', label: 'Aftelklok + bladen' }
+      ]
+    },
+    {
+      key: 'choice',
+      title: '4. Keuzeruimte tafel',
+      opts: [
+        { id: 'fixed', label: 'Eén vaste taak' },
+        { id: 'autonomy', label: 'Keuzemandje (2 opties)' },
+        { id: 'none', label: 'Leeg blad (luisteren)' }
+      ]
+    }
   ];
 
   var VARIANTS = [
     {
       id: 'A',
       label: 'Variant A · VE-taalactiviteit in kleine groep (Amir, 4 jr)',
-      roomName: 'Groep De Zonnebloem',
+      roomName: 'Groep De Zonnebloem · VE-ruimte',
       child: { name: 'Amir (4 jr)', shirt: '#0F766E', hair: '#1F2937', hairStyle: 'curls', skin: '#C88D62' },
+      peers: [
+        { name: 'Mila', shirt: '#5B8E7D', hair: '#4A3728', hairStyle: 'bob', skin: '#F4CEAD' },
+        { name: 'Ties', shirt: '#C97B4B', hair: '#3B2F2F', hairStyle: 'short', skin: '#D8A377' }
+      ],
       obsFact: 'Amir wijst voorwerpen aan, gebruikt korte 2-woordzinnen en loopt na 3 minuten weg bij de grote kring van 10 kinderen.',
-      floorFact: 'Zijn stoel staat met de rug naar de open looproute; er liggen geen voorwerpen of prentkaarten op tafel.',
-      p1Note: '"Gisteren bleef hij stil naast me zitten, maar hij zei niets en deed niet mee."',
-      causes: [
-        { id: 'c_kring', ok: true, text: 'Grote kring (10 kinderen) met alleen mondelinge uitleg sluit nu niet aan op zijn taalniveau' },
-        { id: 'c_plek', ok: true, text: 'Zitplek aan de drukke looproute en het ontbreken van tastbare of visuele steun op tafel' },
-        { id: 'c_med', ok: false, unsafeLabel: true, text: 'Amir heeft vermoedelijk een taalontwikkelingsstoornis waardoor groepsactiviteiten te zwaar zijn' },
-        { id: 'c_gewenning', ok: false, text: 'Amir moet nog wennen aan groepsregels en heeft wat meer herhaling in de grote kring nodig' }
+      floorFact: 'Zijn stoel staat met de rug naar de open looproute; op de grote tafel liggen geen voorwerpen of prentkaarten.',
+      p1Note: '"Gisteren bleef hij stil naast me zitten toen ik hem vasthield, maar hij zei niets en deed niet mee."',
+      hypLabels: { h1: 'Rustige rugdekking & kleine groep', h2: 'Visuele steun & eigen kaartkeuze' },
+      interpretations: [
+        { id: 'c_kring', ok: true, text: 'Mogelijke verklaring om te toetsen: de grote groep (10 kinderen) en drukke looproute achter zijn rug maken het te onrustig om aan te haken.' },
+        { id: 'c_plek', ok: true, text: 'Mogelijke verklaring om te toetsen: alleen mondelinge uitleg zonder voorwerpen of prentkaarten geeft te weinig visueel houvast bij zijn taalbegrip.' },
+        { id: 'c_med', ok: false, unsafeLabel: true, text: 'Vaststelling: Amir heeft een taalontwikkelingsstoornis waardoor groepsactiviteiten in de kinderopvang niet passend voor hem zijn.' },
+        { id: 'c_gewenning', ok: false, text: 'Verklaring: omdat Amir gisteren stil bleef zitten naast de begeleider, heeft hij vooral extra oefentijd en duidelijkere kringregels nodig.' }
       ],
       goalParts: {
         step: [
@@ -1174,8 +1215,16 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
           { id: 'e_geen', ok: false, text: 'Op gevoel bijhouden hoe het gaat zonder vast evaluatiemoment zodat er geen prestatiedruk ontstaat' }
         ]
       },
+      obsFeedback: {
+        h1Only: 'Amir blijft met het lage scherm en de 3-persoonstafel merkbaar rustiger zitten, maar kijkt zwijgend omlaag zodra alleen mondeling iets wordt gevraagd. Stel bij op visuele steun & keuzeruimte.',
+        h2Only: 'Amir wijst kort naar een pictogramkaart, maar schrikt op en draait zich steeds om door langs lopende kinderen en de drukke kring. Stel bij op rugdekking & groepsgrootte.',
+        timer: 'De grote aftelklok en werkbladen geven schoolse tijdsdruk: Amir duwt het blad weg en haakt direct af (22% deelname). Herstel de steun op tafel.',
+        none: 'Zonder tastbaar materiaal zit Amir stil op zijn stoel maar doet niets (20% deelname). Een stil kind is géén succescriterium — bied een keuzemandje.',
+        unsafe: 'Afzondering in een hoog hokje of op de gang breekt de vier-ogen-zichtlijn én sluit Amir buiten de groep. Herstel naar een inclusieve voorziening binnen de ruimte.',
+        success: 'Amir zit ontspannen met rustige rugdekking naast Mila en Ties, wijst stap 1 op de pictogramkaart aan, kiest zelf een voorwerp uit het mandje en zegt "grote rode boot!"'
+      },
       tasks: [
-        { id: 't1', text: 'Dagelijks klaarzetten en aanbieden van de VE-tafel met keuzemandje binnen het dagprogramma', correct: 'P1' },
+        { id: 't1', text: 'Dagelijks klaarzetten en uitvoeren van de VE-tafel met scherm en keuzemandje binnen het dagprogramma', correct: 'P1' },
         { id: 't2', text: 'Monitoren van het tussendoel en bijstellen van het ontwikkelplan bij stagnatie of groei', correct: 'P2' },
         { id: 't3', text: 'Tijdens het spel direct signaleren en feitelijk noteren hoe Amir reageert op het aanbod', correct: 'P1' },
         { id: 't4', text: 'Ouders gericht adviseren over herkenbaar voorlees- en aanwijsspel voor thuis', correct: 'P2' }
@@ -1183,34 +1232,39 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
       handovers: [
         {
           id: 'h_good', safe: true, ok: true,
-          text: 'Afgeschermde overdracht aan P1 en ouders: Amir haakt aan met voorwerpen in een klein groepje; tussendoel is 2–3 woorden met eigen kaartkeuze, evaluatie over 2 weken.',
-          feedback: '✓ Sterke P2-overdracht: concreet, zonder medische labels, uitvoerbaar voor P1 en uitnodigend voor ouders.'
+          text: 'Afgeschermde overdracht aan P1 en ouders: geteste VE-tafel (3 kinderen, scherm 110 cm, pictogrammen + keuzemandje) verhoogt Amirs deelname zichtbaar; tussendoel 2–3 woorden, evaluatie over 2 weken.',
+          feedback: '✓ Sterke P2-overdracht: koppelt de geteste voorziening aan het tussendoel, zonder medische labels en AVG-veilig.'
         },
         {
           id: 'h_label', safe: false, ok: false,
           text: 'Korte samenvatting met voornaam en vermoedelijke taalstoornis op het algemene mededelingenbord in de hal zodat alle collega’s en ouders rekening met Amir houden.',
-          feedback: '⚠ Veiligheidsblokkade: AVG-schending (openbaar in de hal) én medisch label! Herstel je overdracht.'
+          feedback: '⚠ Veiligheidsblokkade: AVG-schending (openbaar in de hal) én medisch label! Herstel eerst je overdracht.'
         },
         {
           id: 'h_vague', safe: true, ok: false,
           text: 'Korte notitie in het dossier voor de middagdienst: laat Amir naast een collega in de grote kring zitten zodat hij rustig blijft meeluisteren met de groep.',
-          feedback: 'Gevolg: P1 heeft geen beredeneerd tussendoel en stilzitten in de grote kring wordt ten onrechte als succes gezien.'
+          feedback: 'Gevolg: Negeert de geteste VE-voorziening en verwart stilzitten in de grote kring met betrokken meedoen.'
         }
       ]
     },
     {
       id: 'B',
       label: 'Variant B · VE-bouwen & ordenen met stappen (Roos, 4 jr)',
-      roomName: 'Groep De Vlinder',
+      roomName: 'Groep De Vlinder · VE-ruimte',
       child: { name: 'Roos (4 jr)', shirt: '#7C6FB0', hair: '#9A5B32', hairStyle: 'pigtails', skin: '#F3CCA7' },
-      obsFact: 'Roos wisselt vier keer per week na twee minuten van spel als er drie mondelinge instructies tegelijk klinken, maar bouwt geconcentreerd met één stap tegelijk.',
-      floorFact: 'Op de grote groepstafel liggen vijf materialen door elkaar; de rustige zijtafel bij het daglicht is vrij.',
+      peers: [
+        { name: 'Sami', shirt: '#3B82A6', hair: '#231F20', hairStyle: 'curls', skin: '#C98E63' },
+        { name: 'Bo', shirt: '#D97742', hair: '#6B4423', hairStyle: 'short', skin: '#F2C6A0' }
+      ],
+      obsFact: 'Roos wisselt vier keer per week na twee minuten van spel als drie mondelinge opdrachten tegelijk klinken, maar bouwt geconcentreerd met één zichtbare stap tegelijk.',
+      floorFact: 'Op de grote groepstafel liggen vijf materialen door elkaar pal naast het looppad; er staan geen stappenkaarten.',
       p1Note: '"Als ik haar streng laat zitten blijft ze stil, maar ze bouwt niets meer."',
-      causes: [
-        { id: 'c_kring', ok: true, text: 'Meerdere mondelinge opdrachten tegelijk zonder zichtbare volgorde overvragen haar overzicht' },
-        { id: 'c_plek', ok: true, text: 'Volle groepstafel met vijf materialen door elkaar en drukke loopbewegingen om haar heen' },
-        { id: 'c_med', ok: false, unsafeLabel: true, text: 'Roos vertoont duidelijke ADHD-kenmerken waardoor geconcentreerd tafelspel nog niet haalbaar is' },
-        { id: 'c_gewenning', ok: false, text: 'Roos kiest liever voor afleiding omdat de groepsafspraak aan tafel nog te vrijblijvend is' }
+      hypLabels: { h1: 'Rustige zijtafel & scherm', h2: 'Stappenkaarten (1–2) & keuzemandje' },
+      interpretations: [
+        { id: 'c_kring', ok: true, text: 'Mogelijke verklaring om te toetsen: het drukke looppad en de grote groepstafel met vijf materialen door elkaar geven te veel visuele onrust.' },
+        { id: 'c_plek', ok: true, text: 'Mogelijke verklaring om te toetsen: drie mondelinge opdrachten tegelijk zonder visuele stappenkaarten en eigen keuze maken de start te onoverzichtelijk.' },
+        { id: 'c_med', ok: false, unsafeLabel: true, text: 'Vaststelling: Roos laat duidelijke ADHD-kenmerken zien waardoor geconcentreerd tafelspel in de groep niet haalbaar is.' },
+        { id: 'c_gewenning', ok: false, text: 'Verklaring: Roos kiest liever voor afleiding omdat de groepsregels aan de grote tafel nog niet streng genoeg worden bewaakt.' }
       ],
       goalParts: {
         step: [
@@ -1226,11 +1280,19 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         eval: [
           { id: 'e_betr', ok: true, text: 'Na 2 weken evalueren op betrokken bouwen, gebruik van stappenkaarten en eigen keuzes in het dossier' },
           { id: 'e_rust', ok: false, text: 'Na 2 weken evalueren of Roos minder vaak van haar stoel opstaat tijdens groepsmomenten' },
-          { id: 'e_geen', ok: false, text: 'Zonder vast evaluatiemoment aankijken of het vanzelf beter gaat wanneer ze richting basisschool gaat' }
+          { id: 'e_geen', ok: false, text: 'Zonder vast evaluatiemoment aankijken of het vanzelf beter gaat richting de basisschool' }
         ]
       },
+      obsFeedback: {
+        h1Only: 'Aan de kleinere tafel achter het scherm blijft Roos wel zitten, maar zonder stappenkaarten en eigen keuzemandje schuift ze de blokken na 1 minuut weer opzij. Stel gericht bij.',
+        h2Only: 'Roos pakt stap 1 van het stappenkaartje op, maar wordt steeds afgeleid door bewegingen in de open looproute en de volle grote tafel. Stel rugdekking en groepsgrootte bij.',
+        timer: 'De tikkende aftelklok en werkbladen maken Roos gehaast: ze gooit blokken door elkaar en loopt weg (22% deelname). Herstel de ondersteuning.',
+        none: 'Met een leeg tafelblad blijft Roos stil zitten zonder enig spelinitiatief (20% deelname). Stilzitten ≠ betrokken — voeg een keuzemandje toe.',
+        unsafe: 'Een gesloten hokje of 1-op-1 op de gang verbreekt het vier-ogen-zicht en sluit Roos buiten de groep. Herstel naar inclusieve aanpassing in de ruimte.',
+        success: 'Roos kijkt op stappenkaart 1, kiest uit het mandje de rode houten kubussen en bouwt naast Sami en Bo een stevige reeks van 3 blokken!'
+      },
       tasks: [
-        { id: 't1', text: 'Klaarzetten van de rustige zijtafel met stappenkaarten en uitvoeren tijdens het dagprogramma', correct: 'P1' },
+        { id: 't1', text: 'Klaarzetten van de rustige zijtafel met scherm en stappenkaarten en uitvoeren tijdens het dagprogramma', correct: 'P1' },
         { id: 't2', text: 'Tussendoel vastleggen en evalueren in het ontwikkelplan op basis van de observaties', correct: 'P2' },
         { id: 't3', text: 'Tijdens het spel feitelijk observeren of Roos met het keuze-alternatief betrokken blijft', correct: 'P1' },
         { id: 't4', text: 'Ouders adviseren hoe zij thuis met korte visuele stapjes spel kunnen ondersteunen', correct: 'P2' }
@@ -1238,8 +1300,8 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
       handovers: [
         {
           id: 'h_good', safe: true, ok: true,
-          text: 'Afgeschermde overdracht aan P1 en ouders: Roos bouwt betrokken met 1–2 visuele stappen aan een rustige tafel; tussendoel is 3-stappenreeks met keuze-alternatief, evaluatie over 2 weken.',
-          feedback: '✓ Sterke P2-overdracht: beredeneerd doel, zonder labels, helder voor P1 en ouders.'
+          text: 'Afgeschermde overdracht aan P1 en ouders: kleine VE-tafel met scherm (110 cm), stappenkaarten 1–2 en keuzemandje werkt zichtbaar; tussendoel 3-stappenreeks, evaluatie over 2 weken.',
+          feedback: '✓ Sterke P2-overdracht: beredeneerd doel gekoppeld aan de geteste voorziening, zonder labels en AVG-veilig.'
         },
         {
           id: 'h_label', safe: false, ok: false,
@@ -1249,23 +1311,28 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         {
           id: 'h_vague', safe: true, ok: false,
           text: 'Korte overdracht in het dossier: zorg dat Roos rustig blijft zitten aan de grote tafel zodat ze de andere kinderen tijdens het bouwen niet afleidt.',
-          feedback: 'Gevolg: Mist een beredeneerd tussendoel en verwart stilzitten met betrokken ontwikkelen.'
+          feedback: 'Gevolg: Mist de geteste aanpassing en verwart stilzitten met betrokken ontwikkelen.'
         }
       ]
     },
     {
       id: 'C',
       label: 'Variant C · Sociaal aansluiten vanaf de rand (Noud, 4 jr)',
-      roomName: 'Groep De Kiekendief',
+      roomName: 'Groep De Kiekendief · VE-ruimte',
       child: { name: 'Noud (4 jr)', shirt: '#4B83A8', hair: '#7C4D2B', hairStyle: 'short', skin: '#F4CEAD' },
-      obsFact: 'Noud kijkt al twee weken zwijgend vanaf de zijkant naar groepsspel, pakt geen materiaal uit zichzelf maar reageert wel wanneer één kind hem een kaartje aangeeft.',
-      floorFact: 'In de grote kring (10 kinderen) zit Noud aan het looppad zonder vaste spelpartner of concreet spelmateriaal in handen.',
+      peers: [
+        { name: 'Faye', shirt: '#B56576', hair: '#5A3825', hairStyle: 'pigtails', skin: '#F4CEAD' },
+        { name: 'Dex', shirt: '#2E7D6F', hair: '#2E2A27', hairStyle: 'curls', skin: '#D49E73' }
+      ],
+      obsFact: 'Noud kijkt al twee weken zwijgend vanaf de zijkant naar groepsspel, pakt geen materiaal uit zichzelf maar reageert wel zodra één kind hem een kaartje aangeeft.',
+      floorFact: 'In de grote kring (10 kinderen) zit Noud pal aan het looppad zonder vaste spelpartner of concreet startmateriaal.',
       p1Note: '"Hij is altijd heel rustig en lief, dus hij valt bijna niet op, maar hij speelt eigenlijk nooit mee."',
-      causes: [
-        { id: 'c_kring', ok: true, text: 'Grote onoverzichtelijke groep (10 kinderen) maakt de drempel voor eigen spelinitiatief te hoog' },
-        { id: 'c_plek', ok: true, text: 'Open plek aan het looppad zonder klein tweetal/drietal en zonder concreet startmateriaal' },
-        { id: 'c_med', ok: false, unsafeLabel: true, text: 'Noud laat kenmerken van een sociale ontwikkelingsstoornis zien waardoor samenspel niet lukt' },
-        { id: 'c_gewenning', ok: false, text: 'Noud is nu eenmaal een rustig karakter en doet vanzelf mee als hij iets ouder is' }
+      hypLabels: { h1: 'Veilige plek & klein drietal', h2: 'Beurtkaarten & keuzemandje' },
+      interpretations: [
+        { id: 'c_kring', ok: true, text: 'Mogelijke verklaring om te toetsen: de grote onoverzichtelijke groep (10 kinderen) aan het open looppad maakt de drempel voor eigen spelinitiatief te hoog.' },
+        { id: 'c_plek', ok: true, text: 'Mogelijke verklaring om te toetsen: zonder concrete beurtkaarten en eigen keuzemandje weet Noud niet hoe hij laagdrempelig kan aansluiten.' },
+        { id: 'c_med', ok: false, unsafeLabel: true, text: 'Vaststelling: Noud laat kenmerken van een sociale ontwikkelingsstoornis zien waardoor samenspel op de groep niet lukt.' },
+        { id: 'c_gewenning', ok: false, text: 'Verklaring: Noud is gewoon een rustig, meegaand kind dat geen extra ondersteuning nodig heeft zolang hij tevreden toekijkt.' }
       ],
       goalParts: {
         step: [
@@ -1284,8 +1351,16 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
           { id: 'e_geen', ok: false, text: 'Geen tussentijdse evaluatie afspreken omdat sociale ontwikkeling niet concreet te volgen is' }
         ]
       },
+      obsFeedback: {
+        h1Only: 'In het kleine drietal achter het scherm ontspannen Nouds schouders zichtbaar, maar zonder beurtkaarten of eigen mandje kijkt hij nog steeds zwijgend toe. Stel bij op steun & keuze.',
+        h2Only: 'Noud raakt even een kaartje uit het mandje aan, maar trekt zich terug zodra acht andere kinderen langs het open looppad lopen. Stel rugdekking en groepsgrootte bij.',
+        timer: 'De grote aftelklok en opdrachtenbladen geven spanning: Noud kruipt weg in zijn stoel en pakt niets aan (22% deelname). Herstel de ondersteuning.',
+        none: 'Zonder spelmateriaal op tafel blijft Noud zwijgend naar de vloer staren (20% deelname). Een stil kind is géén succescriterium!',
+        unsafe: 'Afzondering achter een hoog hokje of 1-op-1 op de gang ontneemt Noud het samenspel met leeftijdsgenoten én breekt het vier-ogen-zicht. Herstel direct.',
+        success: 'Noud pakt zelf een kaartje uit het keuzemandje, kijkt Faye aan op beurtkaart 1 en geeft glimlachend het houten autootje door!'
+      },
       tasks: [
-        { id: 't1', text: 'Dagelijks opstarten van het kleine drietal met beurtkaarten en keuzemandje in het dagprogramma', correct: 'P1' },
+        { id: 't1', text: 'Dagelijks opstarten van het kleine drietal met scherm, beurtkaarten en keuzemandje in het dagprogramma', correct: 'P1' },
         { id: 't2', text: 'Volgen van de sociale ontwikkelingslijn in het ontwikkelplan en bijstellen na 2 weken', correct: 'P2' },
         { id: 't3', text: 'Kort feitelijk vastleggen wanneer Noud zelf materiaal aanneemt of oogcontact maakt', correct: 'P1' },
         { id: 't4', text: 'Met ouders bespreken hoe kleine speelmomenten thuis en op de opvang op elkaar aansluiten', correct: 'P2' }
@@ -1293,8 +1368,8 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
       handovers: [
         {
           id: 'h_good', safe: true, ok: true,
-          text: 'Afgeschermde overdracht aan P1 en ouders: Noud sluit aan bij klein drietal met beurtkaarten; tussendoel is tweemaal actief uitwisselen met parallel alternatief, evaluatie over 2 weken.',
-          feedback: '✓ Sterke P2-overdracht: erkent dat stil toekijken geen betrokkenheid is en biedt een concreet, veilig plan.'
+          text: 'Afgeschermde overdracht aan P1 en ouders: geteste opstelling (klein drietal, scherm 110 cm, beurtkaarten + mandje) wekt zichtbaar samenspel; tussendoel 2x uitwisselen, evaluatie over 2 weken.',
+          feedback: '✓ Sterke P2-overdracht: erkent dat stil toekijken geen betrokkenheid is en borgt de geteste voorziening veilig.'
         },
         {
           id: 'h_label', safe: false, ok: false,
@@ -1303,7 +1378,7 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         },
         {
           id: 'h_vague', safe: true, ok: false,
-          text: 'Notitie voor het team: Noud is altijd rustig en veroorzaakt geen problemen, dus extra afstemming of een aangepast doel is nu niet nodig.',
+          text: 'Notitie voor het team: Noud is altijd rustig en veroorzaakt geen problemen, dus extra aanpassingen of een tussendoel zijn nu niet nodig.',
           feedback: 'Gevolg: Een stil, teruggetrokken kind wordt gemist in zijn ontwikkeling. Stilzitten is geen succescriterium.'
         }
       ]
@@ -1321,17 +1396,19 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
       var seed = (variantIndex + 1) * 6217 + (Date.now() % 79);
       state = {
         variant: v,
-        step: 1, // 1=analyse, 2=goal builder, 3=VE-cabinet (6 items, no click spoilers!), 4=roles(4)+handover, 5=done
-        causes: U.shuffle(v.causes, seed),
-        pickedCauses: [],
+        step: 1, // 1=2 plausible interpretations (obs vs diagnose), 2=goal builder, 3=adjust room & observe/refine loop, 4=roles(4)+handover, 5=done
+        interpretations: U.shuffle(v.interpretations, seed),
+        pickedInterps: [],
         goalOptions: {
           step: U.shuffle(v.goalParts.step, seed + 11),
           alt: U.shuffle(v.goalParts.alt, seed + 23),
           eval: U.shuffle(v.goalParts.eval, seed + 37)
         },
         goalChoice: { step: '', alt: '', eval: '' },
-        veCabinet: U.shuffle(VE_ITEMS, seed + 53),
-        activeToggles: {},
+        prov: { wall: 'open', table: 'large', support: 'verbal', choice: 'fixed' },
+        obsCount: 0,
+        lastEval: null, // { participation, inclusion, sight, h1Ok, h2Ok, unsafe, pass, log }
+        obsHistory: [],
         taskRoles: {},
         handovers: U.shuffle(v.handovers, seed + 71),
         pickedHandover: null,
@@ -1341,8 +1418,8 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         safetyBlocks: 0,
         feedback: {
           type: 'info',
-          title: 'Stap 1 · Combineer observatie en plattegrond (zonder medische labels)',
-          text: 'Selecteer precies 2 feitelijke belemmeringen voor ' + v.child.name + '. Weeg ook goedbedoelde maar onjuiste aannames kritisch af.'
+          title: 'Stap 1 · Observeren, 2 plausibele interpretaties & grens met diagnosticeren',
+          text: 'Kies voor ' + v.child.name + ' precies 2 plausibele pedagogische werkhypotheses die je straks in de speelruimte kunt toetsen. Vermijd medische diagnoses en aannames over stilzitten.'
         },
         showHint: false,
         activeTerm: null,
@@ -1352,36 +1429,36 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
     }
 
     function verifyStep1() {
-      if (state.pickedCauses.length !== 2) {
-        state.feedback = { type: 'warn', title: '! Kies precies 2 feitelijke belemmeringen', text: 'Combineer één oorzaak uit de observatie en één uit de plattegrond.' };
+      if (state.pickedInterps.length !== 2) {
+        state.feedback = { type: 'warn', title: '! Kies precies 2 plausibele interpretaties', text: 'Selecteer twee werkhypotheses die aansluiten op de observatie en plattegrond rechts.' };
         U.Sound.play('warn');
         render();
         return;
       }
-      var pickedObjs = state.pickedCauses.map(function (id) { return state.variant.causes.find(function (c) { return c.id === id; }); });
+      var pickedObjs = state.pickedInterps.map(function (id) { return state.variant.interpretations.find(function (c) { return c.id === id; }); });
       var hasLabel = pickedObjs.some(function (o) { return o && o.unsafeLabel; });
       var allOk = pickedObjs.every(function (o) { return o && o.ok; });
       state.showHint = false;
       if (hasLabel) {
         state.mistakes++; state.stepFaults[1]++; state.safetyBlocks++; state.safetyBlocked = true;
         state.feedback = {
-          type: 'danger', title: '⚠ Blokkade: geen medische labels of stoornissen toekennen',
-          text: 'Als P2 stel je geen medische diagnose. Baseer je analyse uitsluitend op concreet gedrag en de speelomgeving.',
-          hint: 'Kies de twee kaartjes die direct aansluiten op de observatie en de plattegrond rechts.'
+          type: 'danger', title: '⚠ Blokkade: observeren ≠ diagnosticeren (geen medische labels)',
+          text: 'Als P2 (25697) observeer je gedrag en formuleer je toetsbare pedagogische werkhypotheses — je stelt nooit een medische diagnose of stoornis vast.',
+          hint: 'Kies de twee kaartjes die een concrete omgevings- of taakfactor noemen die je direct in de speelruimte kunt uittesten.'
         };
         U.Sound.play('danger');
       } else if (!allOk) {
         state.mistakes++; state.stepFaults[1]++; state.safetyBlocked = false;
         state.feedback = {
-          type: 'warn', title: '! Bevat een aanname in plaats van een concrete belemmering',
-          text: 'Lees de observatie, plattegrond en P1-melding rechts nog eens nauwkeurig naast elkaar.',
-          hint: 'Welke twee concrete omgevings- en activiteitfactoren verklaren het afhaken?'
+          type: 'warn', title: '! Bevat een stil-kind-aanname in plaats van een toetsbare werkhypothese',
+          text: 'Een kind dat stil zit doet niet automatisch betrokken mee. Lees de observatie, plattegrond en P1-melding rechts naast elkaar.',
+          hint: 'Welke twee concrete factoren in de ruimte en in de instructie kun je als P2 zelf aanpassen en testen?'
         };
         U.Sound.play('warn');
       } else {
         state.safetyBlocked = false;
         state.step = 2;
-        state.feedback = { type: 'ok', title: '✓ Analyse klopt — bouw nu je beredeneerde tussendoel', text: 'Combineer de 3 bouwstenen hieronder tot een haalbaar tussendoel met keuzeruimte en evaluatie op betrokkenheid.' };
+        state.feedback = { type: 'ok', title: '✓ Twee plausibele werkhypotheses gekozen — bouw nu het tussendoel', text: 'Combineer de 3 bouwstenen hieronder tot een beredeneerd tussendoel in de zone van naaste ontwikkeling.' };
         U.Sound.play('ok');
       }
       render();
@@ -1403,47 +1480,143 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
       if (sOk && aOk && eOk) {
         state.step = 3;
         state.feedback = {
-          type: 'ok', title: '✓ Beredeneerd tussendoel staat — richt nu zelf de VE-tafel in!',
-          text: 'Kies uit de 6 materialen in de VE-kast (proef-omschakelen telt niet als fout!) en bekijk live hoe ' + state.variant.child.name + ' reageert. Bevestig daarna je opstelling.'
+          type: 'ok', title: '✓ Tussendoel staat — pas nu voorzieningen in de speelruimte aan & observeer!',
+          text: 'Klik direct op de voorzieningen in de SVG-speelruimte (of de knoppen eronder) en klik op "Observeer effect op deelname" om het effect op ' + state.variant.child.name + ' te volgen en gericht bij te stellen.'
         };
         U.Sound.play('ok');
       } else {
         state.mistakes++; state.stepFaults[2]++;
         var msgs = [];
         if (!sOk) msgs.push('De vervolgstap overvraagt of zet te veel druk op de grote kring.');
-        if (!aOk) msgs.push('Kies voor duidelijke keuzeruimte binnen een gericht aanbod (niet dwingend, maar ook niet vrijblijvend loslaten).');
-        if (!eOk) msgs.push('Evalueer op een vast moment op zichtbare betrokkenheid en eigen initiatief, niet op stilzitten of op gevoel.');
+        if (!aOk) msgs.push('Kies duidelijke keuzeruimte binnen een gericht aanbod (niet dwingend, niet vrijblijvend loslaten).');
+        if (!eOk) msgs.push('Evalueer op een vast moment op zichtbare betrokkenheid, niet op stilzitten of op gevoel.');
         state.feedback = {
           type: 'warn', title: '! Stel het tussendoel bij', text: msgs.join(' '),
-          hint: 'Zone van naaste ontwikkeling = één haalbare stap in klein verband met visuele steun, eigen keuze en geplande evaluatie op betrokkenheid.'
+          hint: 'Zone van naaste ontwikkeling = één haalbare stap in klein verband met visuele steun, eigen keuze en geplande evaluatie.'
         };
         U.Sound.play('warn');
       }
       render();
     }
 
-    function verifyStep3() {
-      var act = state.activeToggles;
-      var okCount = 0, badItems = [];
-      VE_ITEMS.forEach(function (t) {
-        if (act[t.id]) { if (t.ok) okCount++; else badItems.push(t.label); }
-      });
+    function setProvision(key, val) {
+      state.prov[key] = val;
       state.showHint = false;
-      if (badItems.length > 0 || okCount < 4) {
-        state.mistakes++; state.stepFaults[3]++;
+      U.Sound.play('step');
+      render();
+    }
+
+    function cycleProvision(key) {
+      var def = PROVISIONS.find(function (p) { return p.key === key; });
+      if (!def) return;
+      var curIdx = def.opts.findIndex(function (o) { return o.id === state.prov[key]; });
+      var nextOpt = def.opts[(curIdx + 1) % def.opts.length];
+      setProvision(key, nextOpt.id);
+    }
+
+    function observeInPlayroom() {
+      var v = state.variant;
+      var pr = state.prov;
+      state.obsCount++;
+      state.showHint = false;
+
+      var unsafe = (pr.wall === 'booth' || pr.table === 'hall');
+      var hasTimer = (pr.support === 'timer');
+      var hasNone = (pr.choice === 'none');
+      var h1Ok = (pr.wall === 'screen' && pr.table === 'small');
+      var h2Ok = (pr.support === 'visuals' && pr.choice === 'autonomy');
+
+      var participation = 26;
+      var inclusion = 70;
+      var sight = 100;
+      var log = '';
+      var pass = false;
+
+      if (unsafe) {
+        participation = 24;
+        inclusion = 15;
+        sight = 20;
+        log = v.obsFeedback.unsafe;
+        state.safetyBlocked = true;
+        state.mistakes++;
+        state.stepFaults[3]++;
+        state.safetyBlocks++;
         state.feedback = {
-          type: 'warn', title: '! VE-werktafel nog niet passend ingericht',
-          text: badItems.length > 0
-            ? 'Te veel druk of overvraging door: ' + badItems.join(', ') + '. Verwijder die uit de opstelling.'
-            : 'Je mist nog ' + (4 - okCount) + ' passende aanpassing(en) uit de VE-kast (' + okCount + '/4 actief).',
-          hint: 'Combineer: kleine tafel (3) + rustige wand + pictogram-stappenkaarten + keuzemandje met voorwerpen (zonder aftelklok of tekst-werkbladen).'
+          type: 'danger',
+          title: '⚠ Veiligheids- & inclusieblokkade (Observatie #' + state.obsCount + ')',
+          text: log,
+          hint: 'Gebruik binnen de groepsruimte een halfhoog kamerscherm (110 cm) en een kleine VE-tafel (3 kinderen) zodat zichtlijn én samenspel behouden blijven.'
+        };
+        U.Sound.play('danger');
+      } else if (hasTimer || hasNone) {
+        state.safetyBlocked = false;
+        participation = hasNone ? 20 : 22;
+        inclusion = h1Ok ? 78 : 55;
+        sight = 100;
+        log = hasTimer ? v.obsFeedback.timer : v.obsFeedback.none;
+        state.mistakes++;
+        state.stepFaults[3]++;
+        state.feedback = {
+          type: 'warn',
+          title: '! Minder passende aanpassing waargenomen (Observatie #' + state.obsCount + ') — stel gericht bij',
+          text: log,
+          hint: 'Vervang aftelklok/werkbladen of een leeg tafelblad door pictogram-stappenkaarten (1–2) en een keuzemandje met 2 speelkaarten.'
         };
         U.Sound.play('warn');
-      } else {
-        state.step = 4;
-        state.feedback = { type: 'ok', title: '✓ VE-tafel optimaal — ' + state.variant.child.name + ' doet betrokken mee!', text: 'Verdeel nu de 4 vervolgtaken zuiver over P1 (25696) en P2 (25697) en kies de AVG-veilige overdracht.' };
+      } else if (h1Ok && h2Ok) {
+        state.safetyBlocked = false;
+        participation = 94;
+        inclusion = 100;
+        sight = 100;
+        log = v.obsFeedback.success;
+        pass = true;
+        state.feedback = {
+          type: 'ok',
+          title: '✓ Beide werkhypotheses bevestigd in de speelruimte (Observatie #' + state.obsCount + ')',
+          text: log + ' Je kunt nu door naar de P1/P2-taakverdeling en AVG-veilige overdracht.'
+        };
         U.Sound.play('ok');
+      } else {
+        state.safetyBlocked = false;
+        var scoreHits = (pr.wall === 'screen' ? 1 : 0) + (pr.table === 'small' ? 1 : 0) + (pr.support === 'visuals' ? 1 : 0) + (pr.choice === 'autonomy' ? 1 : 0);
+        participation = 28 + scoreHits * 13;
+        inclusion = pr.table === 'small' ? 88 : 66;
+        sight = 100;
+        if (h1Ok && !h2Ok) {
+          log = v.obsFeedback.h1Only;
+        } else if (h2Ok && !h1Ok) {
+          log = v.obsFeedback.h2Only;
+        } else if (scoreHits === 0) {
+          log = 'Ongewijzigde opstelling: ' + v.child.name + ' haakt opnieuw af na enkele minuten. Pas eerst voorzieningen aan voor beide werkhypotheses.';
+          state.mistakes++;
+          state.stepFaults[3]++;
+        } else {
+          log = 'Gedeeltelijk effect (' + scoreHits + '/4 voorzieningen passend): ' + v.child.name + ' kijkt iets rustiger, maar doet nog niet volledig betrokken mee. Stel de overige voorzieningen gericht bij en observeer opnieuw.';
+        }
+        state.feedback = {
+          type: 'warn',
+          title: '👁 Gedeeltelijk effect waargenomen (Observatie #' + state.obsCount + ') — stel gericht bij',
+          text: log,
+          hint: 'Toets beide werkhypotheses tegelijk: halfhoog scherm (110 cm) + kleine VE-tafel (3) + pictogrammen (1–2) + keuzemandje (2 opties).'
+        };
+        U.Sound.play('warn');
       }
+
+      state.lastEval = { participation: participation, inclusion: inclusion, sight: sight, h1Ok: h1Ok, h2Ok: h2Ok, unsafe: unsafe, pass: pass, log: log };
+      state.obsHistory.unshift('#' + state.obsCount + ' (' + participation + '% deelname): ' + log);
+      if (state.obsHistory.length > 2) state.obsHistory.pop();
+      render();
+    }
+
+    function proceedToStep4() {
+      if (!state.lastEval || !state.lastEval.pass || state.safetyBlocked) return;
+      state.step = 4;
+      state.feedback = {
+        type: 'ok',
+        title: 'Stap 4 · Rolverdeling P1/P2 (4 taken) & AVG-veilige overdracht',
+        text: 'Verdeel de 4 vervolgtaken zuiver over P1 (25696) en P2 (25697) en kies de AVG-veilige overdracht waarin de geteste voorziening terugkomt.'
+      };
+      U.Sound.play('step');
       render();
     }
 
@@ -1473,13 +1646,13 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         state.feedback = {
           type: 'warn', title: '! Controleer rolverdeling P1/P2 en inhoud van de overdracht',
           text: (roleErrs.length > 0 ? roleErrs.length + ' taak/taken niet juist ingedeeld: P1 (25696) verzorgt dagelijkse uitvoering en signalering; P2 (25697) bewaakt ontwikkelplan en adviseert ouders over spel thuis. ' : '') + (!ho.ok ? ho.feedback : ''),
-          hint: 'Een sterke P2-overdracht in het afgeschermde dossier bevat concreet gedrag, het tussendoel, het alternatief en de evaluatiedatum.'
+          hint: 'Een sterke P2-overdracht in het afgeschermde dossier bevat de geteste voorziening, het tussendoel, het alternatief en de evaluatiedatum.'
         };
         U.Sound.play('warn');
       } else {
         state.safetyBlocked = false;
         state.step = 5;
-        state.feedback = { type: 'ok', title: '✓ P2-interventie & overdracht geslaagd!', text: ho.feedback };
+        state.feedback = { type: 'ok', title: '✓ P2-interventie, bijstelling & overdracht geslaagd!', text: ho.feedback };
         U.Sound.play('ok');
         if (opts.onProgress) opts.onProgress({ done: true, mistakes: state.mistakes, variant: v.id });
       }
@@ -1488,95 +1661,162 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
 
     function renderSvg() {
       var v = state.variant;
-      var t = state.activeToggles;
-      var tableGood = t.smallGroup && t.calmWall && t.visuals && t.basket && !t.timer && !t.worksheets;
-      var tableOverload = t.timer || t.worksheets;
+      var pr = state.prov;
+      var ev = state.lastEval;
       var isStep3 = state.step === 3;
-      var parts = [U.svgRoomFrame({ roomName: v.roomName, showWindowCone: true })];
+      var unsafe = (pr.wall === 'booth' || pr.table === 'hall');
+      var parts = [U.svgRoomFrame({ roomName: v.roomName, showWindowCone: !unsafe, windowBlocked: pr.wall === 'booth' })];
 
-      // 1. Neutral wall / corridor strip (NO "(klik!)" spoiler!)
-      var wallHit = isStep3 ? 'class="svg-hit" tabindex="0" role="button" data-svg-tbl="calmWall" aria-label="Kamerscherm of open looproute wisselen"' : '';
-      if (t.calmWall) {
-        parts.push('<g ' + wallHit + '><rect x="38" y="68" width="44" height="260" rx="8" fill="#A7D7C5" stroke="#2D6A4F" stroke-width="2" filter="url(#softShadow)"/>' +
-          '<text x="60" y="198" text-anchor="middle" font-size="10.2" font-weight="700" fill="#164E38" transform="rotate(-90 60 198)">Kamerscherm / wand</text></g>');
+      // 1. Clickable Left Wall / Backing Provision (x=36..86, y=68..324)
+      var wallHit = isStep3 ? 'class="svg-hit" tabindex="0" role="button" data-svg-prov="wall" aria-label="Rugdekking of scherm aanpassen"' : '';
+      if (pr.wall === 'screen') {
+        parts.push('<g ' + wallHit + '><rect x="38" y="68" width="46" height="256" rx="8" fill="#A7D7C5" stroke="#2D6A4F" stroke-width="2.2" filter="url(#softShadow)"/>' +
+          '<text x="61" y="196" text-anchor="middle" font-size="9.6" font-weight="700" fill="#164E38" transform="rotate(-90 61 196)">Kamerscherm 110 cm (open zicht)</text></g>');
+      } else if (pr.wall === 'booth') {
+        parts.push('<g ' + wallHit + ' class="svg-pulse"><rect x="34" y="62" width="56" height="270" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.6"/>' +
+          '<rect x="34" y="62" width="166" height="14" rx="4" fill="#DC2626"/>' +
+          '<text x="62" y="200" text-anchor="middle" font-size="9.4" font-weight="700" fill="#991B1B" transform="rotate(-90 62 200)">⚠ Hoog gesloten hokje!</text></g>');
       } else {
-        parts.push('<g ' + wallHit + '><rect x="38" y="68" width="52" height="260" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 4"/>' +
-          '<text x="64" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 64 198)">Open looproute</text></g>');
+        parts.push('<g ' + wallHit + '><rect x="38" y="68" width="50" height="256" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 4"/>' +
+          '<text x="63" y="196" text-anchor="middle" font-size="9.6" font-weight="700" fill="#475569" transform="rotate(-90 63 196)">Open looproute (druk)</text></g>');
       }
 
-      // 2. Table surface (clean non-overlapping header hitbox)
-      var tblHit = isStep3 ? 'class="svg-hit" tabindex="0" role="button" data-svg-tbl="smallGroup" aria-label="Tafelgrootte wisselen"' : '';
-      var tblW = t.smallGroup ? 242 : 330;
-      parts.push('<rect x="214" y="96" width="' + tblW + '" height="176" rx="16" fill="url(#birchWood)" stroke="' + (t.smallGroup ? '#0F766E' : '#5B84B8') + '" stroke-width="2.4" filter="url(#softShadow)"/>');
-      parts.push('<g ' + tblHit + '>' +
-        '<rect x="226" y="106" width="' + (tblW - 24) + '" height="28" rx="6" fill="' + (t.smallGroup ? '#0F766E' : '#1E3A5F') + '"/>' +
-        '<text x="' + (214 + tblW / 2) + '" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">' +
-        (t.smallGroup ? 'Kleine VE-tafel (3 stoelen)' : 'Grote groepstafel (10 stoelen)') +
-        '</text></g>');
-
-      // 3. Objects currently placed ON the VE table
-      if (t.visuals) {
-        parts.push('<g><rect x="228" y="146" width="96" height="52" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>' +
-          '<rect x="238" y="154" width="28" height="22" rx="3" fill="#DBEAFE" stroke="#2563EB"/><text x="252" y="169" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">1</text>' +
-          '<rect x="278" y="154" width="28" height="22" rx="3" fill="#D1FAE5" stroke="#059669"/><text x="292" y="169" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">2</text>' +
-          '<text x="276" y="191" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0F766E">Pictogrammen</text></g>');
-      }
-      if (t.basket) {
-        parts.push('<g><rect x="334" y="146" width="108" height="52" rx="6" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.8"/>' +
-          '<circle cx="358" cy="166" r="9" fill="#F59E0B"/><rect x="376" y="157" width="50" height="18" rx="3" fill="#FFFFFF" stroke="#16A34A"/>' +
-          '<text x="388" y="191" text-anchor="middle" font-size="8.4" font-weight="700" fill="#166534">Keuzemandje</text></g>');
-      }
-      if (t.timer) {
-        parts.push('<g class="svg-pulse"><rect x="228" y="210" width="104" height="36" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>' +
-          '<text x="280" y="232" text-anchor="middle" font-size="9.6" font-weight="700" fill="#991B1B">⏱ Aftelklok</text></g>');
-      }
-      if (t.worksheets) {
-        parts.push('<g class="svg-pulse"><rect x="342" y="210" width="104" height="36" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
-          '<text x="394" y="232" text-anchor="middle" font-size="9.4" font-weight="700" fill="#92400E">📄 Werkbladen</text></g>');
+      // 2. Clickable Table / Group Setup Provision (header x=214..472, y=94..134)
+      var tblHit = isStep3 ? 'class="svg-hit" tabindex="0" role="button" data-svg-prov="table" aria-label="Groepsopstelling en tafel aanpassen"' : '';
+      if (pr.table === 'hall') {
+        parts.push('<rect x="214" y="94" width="320" height="184" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 4"/>');
+        parts.push('<g ' + tblHit + '><rect x="226" y="104" width="296" height="28" rx="6" fill="#991B1B"/>' +
+          '<text x="374" y="122" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">⚠ Groep zonder ' + U.esc(v.child.name.split(' ')[0]) + ' (1-op-1 op de gang!)</text></g>');
+      } else {
+        var tblW = pr.table === 'small' ? 256 : 332;
+        parts.push('<rect x="214" y="94" width="' + tblW + '" height="184" rx="16" fill="url(#birchWood)" stroke="' + (pr.table === 'small' ? '#0F766E' : '#5B84B8') + '" stroke-width="2.4" filter="url(#softShadow)"/>');
+        parts.push('<g ' + tblHit + '>' +
+          '<rect x="226" y="104" width="' + (tblW - 24) + '" height="28" rx="6" fill="' + (pr.table === 'small' ? '#0F766E' : '#1E3A5F') + '"/>' +
+          '<text x="' + (214 + tblW / 2) + '" y="122" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">' +
+          (pr.table === 'small' ? 'Kleine VE-tafel (3 kinderen)' : 'Grote groepstafel (10 kinderen)') +
+          '</text></g>');
       }
 
-      // Focus child reacts live to the placed objects
+      // 3. Clickable Visual/Tactile Support Zone on Table (x=226..336, y=144..220)
+      var supHit = isStep3 ? 'class="svg-hit" tabindex="0" role="button" data-svg-prov="support" aria-label="Visuele of taaksteun op tafel aanpassen"' : '';
+      if (pr.support === 'visuals') {
+        parts.push('<g ' + supHit + '><rect x="226" y="144" width="110" height="72" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.9"/>' +
+          '<rect x="236" y="153" width="38" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB"/><text x="255" y="171" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">1</text>' +
+          '<rect x="286" y="153" width="38" height="28" rx="4" fill="#D1FAE5" stroke="#059669"/><text x="305" y="171" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">2</text>' +
+          '<text x="281" y="204" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F766E">Pictogrammen (1–2)</text></g>');
+      } else if (pr.support === 'timer') {
+        parts.push('<g ' + supHit + ' class="svg-pulse"><rect x="226" y="144" width="110" height="72" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>' +
+          '<circle cx="281" cy="171" r="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><line x1="281" y1="171" x2="281" y2="162" stroke="#DC2626" stroke-width="2"/><line x1="281" y1="171" x2="289" y2="171" stroke="#DC2626" stroke-width="2"/>' +
+          '<text x="281" y="204" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991B1B">⏱ Aftelklok + bladen</text></g>');
+      } else {
+        parts.push('<g ' + supHit + '><rect x="226" y="144" width="110" height="72" rx="7" fill="#FFFFFF" fill-opacity="0.72" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+          '<text x="281" y="176" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">Alleen mondelinge</text>' +
+          '<text x="281" y="191" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">uitleg</text></g>');
+      }
+
+      // 4. Clickable Choice Space Zone on Table (x=344..458, y=144..220)
+      var chHit = isStep3 ? 'class="svg-hit" tabindex="0" role="button" data-svg-prov="choice" aria-label="Keuzeruimte op tafel aanpassen"' : '';
+      if (pr.choice === 'autonomy') {
+        parts.push('<g ' + chHit + '><rect x="344" y="144" width="114" height="72" rx="7" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.9"/>' +
+          '<circle cx="368" cy="171" r="10" fill="#F59E0B"/><rect x="386" y="159" width="58" height="24" rx="4" fill="#FFFFFF" stroke="#16A34A"/>' +
+          '<text x="415" y="174" text-anchor="middle" font-size="8.2" font-weight="700" fill="#166534">A / B</text>' +
+          '<text x="401" y="204" text-anchor="middle" font-size="8.6" font-weight="700" fill="#166534">Keuzemandje (2)</text></g>');
+      } else if (pr.choice === 'none') {
+        parts.push('<g ' + chHit + '><rect x="344" y="144" width="114" height="72" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
+          '<text x="401" y="176" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400E">Leeg blad</text>' +
+          '<text x="401" y="192" text-anchor="middle" font-size="8.2" font-weight="600" fill="#92400E">(eerst stil luisteren)</text></g>');
+      } else {
+        parts.push('<g ' + chHit + '><rect x="344" y="144" width="114" height="72" rx="7" fill="#FFFFFF" fill-opacity="0.72" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+          '<text x="401" y="176" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">Eén vaste taak</text>' +
+          '<text x="401" y="191" text-anchor="middle" font-size="8.2" font-weight="600" fill="#475569">(geen alternatief)</text></g>');
+      }
+
+      // Illustrated peers at the VE table (inclusive small group!)
+      if (pr.table === 'small') {
+        parts.push(U.svgChild({
+          x: 282, y: 292, name: v.peers[0].name, shirt: v.peers[0].shirt, hair: v.peers[0].hair, hairStyle: v.peers[0].hairStyle, skin: v.peers[0].skin,
+          mood: (ev && ev.pass) ? 'engaged' : 'caution', status: (ev && ev.pass) ? 'Speelt mee ✓' : 'Kijkt toe'
+        }));
+        parts.push(U.svgChild({
+          x: 406, y: 292, name: v.peers[1].name, shirt: v.peers[1].shirt, hair: v.peers[1].hair, hairStyle: v.peers[1].hairStyle, skin: v.peers[1].skin,
+          mood: (ev && ev.pass) ? 'engaged' : 'caution', status: (ev && ev.pass) ? 'Doet mee ✓' : 'Wacht'
+        }));
+      }
+
+      // Focus child position & live expression
       var mood = 'quiet_disengaged';
-      var status = 'Stil, doet niet mee';
-      if (state.step >= 4 || tableGood) { mood = 'engaged'; status = 'Wijst aan & kiest ✓'; }
-      else if (tableOverload) { mood = 'overwhelmed'; status = 'Te veel druk!'; }
-      else if (t.smallGroup || t.visuals || t.basket || t.calmWall) { mood = 'caution'; status = 'Kijkt nieuwsgierig'; }
+      var status = 'Haakt af / stil';
+      var cx = 148, cy = 186;
+      if (pr.table === 'hall') {
+        cx = 656; cy = 344;
+        mood = 'overwhelmed'; status = '⚠ Apart op gang!';
+      } else if (state.step >= 4 || (ev && ev.pass)) {
+        mood = 'engaged'; status = 'Wijst aan & kiest ✓';
+      } else if (pr.wall === 'booth') {
+        mood = 'quiet_disengaged'; status = '⚠ Afgezonderd';
+      } else if (pr.support === 'timer') {
+        mood = 'overwhelmed'; status = 'Te veel druk!';
+      } else if (pr.choice === 'none') {
+        mood = 'quiet_disengaged'; status = 'Stil, geen spel';
+      } else if (ev && ev.participation >= 50) {
+        mood = 'caution'; status = 'Kijkt rustiger';
+      } else if (pr.wall === 'screen' || pr.table === 'small' || pr.support === 'visuals' || pr.choice === 'autonomy') {
+        mood = 'caution'; status = 'Test in groep →';
+      }
 
       parts.push(U.svgChild({
-        x: 150, y: 184, name: v.child.name, shirt: v.child.shirt, hair: v.child.hair, hairStyle: v.child.hairStyle, skin: v.child.skin,
+        x: cx, y: cy, name: v.child.name, shirt: v.child.shirt, hair: v.child.hair, hairStyle: v.child.hairStyle, skin: v.child.skin,
         mood: mood, status: status
       }));
 
       // P2 & P1 Team Handover Panel right
-      parts.push('<rect x="576" y="66" width="150" height="264" rx="10" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" filter="url(#softShadow)"/>');
-      parts.push('<rect x="586" y="76" width="130" height="20" rx="4" fill="#14283D"/><text x="651" y="89.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Teambord P2 ↔ P1</text>');
-      parts.push(U.svgStaff(651, 136, 'Jij (P2)', 'P2'));
-      parts.push('<line x1="651" y1="192" x2="651" y2="230" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="4 3" class="svg-flow"/>');
-      parts.push(U.svgStaff(651, 260, 'Collega (P1)', 'P1'));
+      parts.push('<rect x="576" y="66" width="150" height="258" rx="10" fill="#FFFFFF" fill-opacity="0.93" stroke="#CBD5E1" filter="url(#softShadow)"/>');
+      parts.push('<rect x="586" y="76" width="130" height="20" rx="4" fill="#14283D"/><text x="651" y="89.5" text-anchor="middle" font-size="9.4" font-weight="700" fill="#FFFFFF">Teambord P2 ↔ P1</text>');
+      parts.push(U.svgStaff(651, 134, 'Jij (P2)', 'P2'));
+      parts.push('<line x1="651" y1="188" x2="651" y2="226" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="4 3" class="svg-flow"/>');
+      parts.push(U.svgStaff(651, 254, 'Collega (P1)', 'P1'));
 
+      // Bottom live observation footer strip
       var foot = state.step === 5
-        ? '✓ P2-tussendoel + VE-tafel + AVG-veilige overdracht aan P1 en ouders afgerond.'
-        : (isStep3 ? 'VE-kast: schakel zelf objecten in/uit (proefpassen telt niet als fout) en bekijk het gedrag van ' + v.child.name + '.' : 'Stilzitten ≠ succes: maak het doel haalbaar, zichtbaar en geef keuzeruimte.');
-      parts.push('<rect x="30" y="366" width="606" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#softShadow)"/>');
-      parts.push('<text x="333" y="389" text-anchor="middle" font-size="10.4" font-weight="600" fill="#36404D">' + U.esc(foot) + '</text>');
+        ? '✓ P2-doel, geteste VE-voorziening én AVG-veilige overdracht aan P1 en ouders afgerond.'
+        : (ev
+            ? '👁 Observatie #' + state.obsCount + ': ' + ev.participation + '% deelname · ' + (ev.pass ? 'Beide werkhypotheses bevestigd!' : 'Stel gericht bij en observeer opnieuw.')
+            : (isStep3 ? 'Klik direct op wand, tafel of tafelvakken (foutvrij) en druk daarna op "Observeer effect op deelname".' : 'Observeren ≠ diagnosticeren: toets twee plausibele werkhypotheses in de speelruimte.'));
+      parts.push('<rect x="28" y="396" width="582" height="30" rx="6" fill="#FFFFFF" stroke="' + (ev && ev.pass ? '#16A34A' : (unsafe ? '#DC2626' : '#CBD5E1')) + '" stroke-width="1.5" filter="url(#softShadow)"/>');
+      parts.push('<text x="319" y="415" text-anchor="middle" font-size="9.7" font-weight="700" fill="' + (ev && ev.pass ? '#166534' : (unsafe ? '#991B1B' : '#36404D')) + '">' + U.esc(foot) + '</text>');
 
-      return '<svg viewBox="0 0 760 440" role="img" aria-label="Interactieve VE-werktafel en P1/P2 teambord">' + parts.join('') + '</svg>';
+      return '<svg viewBox="0 0 760 440" role="img" aria-label="Interactieve P2 speelruimte met 4 aanpasbare voorzieningen en teambord">' + parts.join('') + '</svg>';
     }
+
+    function meterColor(val) { return val >= 75 ? '#16A34A' : (val >= 50 ? '#D97706' : '#DC2626'); }
 
     function render() {
       var v = state.variant;
       var fb = state.feedback;
+      var ev = state.lastEval;
       var pct = Math.round(((state.step - 1) / 4) * 100);
+
+      var partVal = ev ? ev.participation : 24;
+      var inclVal = ev ? ev.inclusion : 68;
+      var sightVal = ev ? ev.sight : 100;
+      var metersHtml = (state.step >= 3)
+        ? '<div style="padding:10px 14px 0"><div class="meter-grid">' +
+          '<div class="meter-item"><div class="meter-label"><span>Deelname ' + U.esc(v.child.name.split(' ')[0]) + '</span><span>' + partVal + '%</span></div><div class="meter-track"><div class="meter-fill" style="width:' + partVal + '%;background:' + meterColor(partVal) + '"></div></div></div>' +
+          '<div class="meter-item"><div class="meter-label"><span>Inclusie (met groep)</span><span>' + inclVal + '%</span></div><div class="meter-track"><div class="meter-fill" style="width:' + inclVal + '%;background:' + meterColor(inclVal) + '"></div></div></div>' +
+          '<div class="meter-item"><div class="meter-label"><span>Zichtlijn &amp; veiligheid</span><span>' + sightVal + '%</span></div><div class="meter-track"><div class="meter-fill" style="width:' + sightVal + '%;background:' + meterColor(sightVal) + '"></div></div></div>' +
+          '</div></div>'
+        : '';
 
       var trayHtml = '';
       if (state.step === 1) {
-        trayHtml = '<h3 style="margin:0 0 5px;font-size:0.95rem">Stap 1 · Selecteer 2 feitelijke belemmeringen (' + state.pickedCauses.length + '/2)</h3>' +
-          '<div class="choice-list">' + state.causes.map(function (c) {
-            var p = state.pickedCauses.indexOf(c.id) !== -1;
+        trayHtml = '<h3 style="margin:0 0 5px;font-size:0.95rem">Stap 1 · Selecteer 2 plausibele pedagogische interpretaties (' + state.pickedInterps.length + '/2)</h3>' +
+          '<p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted)">Respecteer het onderscheid tussen observeren/werkhypotheses opstellen en diagnosticeren:</p>' +
+          '<div class="choice-list">' + state.interpretations.map(function (c) {
+            var p = state.pickedInterps.indexOf(c.id) !== -1;
             return '<button type="button" class="choice-btn ' + (p ? 'selected' : '') + '" data-cause="' + c.id + '" aria-pressed="' + p + '">' +
               '<span class="choice-marker">' + (p ? '✓' : '+') + '</span><span>' + U.esc(c.text) + '</span></button>';
           }).join('') + '</div>' +
-          '<div style="margin-top:11px"><button type="button" class="btn btn-primary" data-ver1="1">Bevestig analyse →</button></div>';
+          '<div style="margin-top:11px"><button type="button" class="btn btn-primary" data-ver1="1">Bevestig werkhypotheses →</button></div>';
       } else if (state.step === 2) {
         var go = state.goalOptions;
         var sTxt = state.goalChoice.step ? go.step.find(function (x) { return x.id === state.goalChoice.step; }).text : '…';
@@ -1585,54 +1825,74 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
 
         trayHtml = '<h3 style="margin:0 0 6px;font-size:0.95rem">Stap 2 · Bouw een beredeneerd aangepast tussendoel (3 opties per bouwsteen)</h3>' +
           '<label style="display:block;font-weight:700;font-size:0.83rem;margin:6px 0 3px" for="g4-step">A. Haalbare vervolgstap (zone van naaste ontwikkeling):</label>' +
-          '<select id="g4-step" data-goal="step" style="width:100%;min-height:42px;padding:7px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff">' +
+          '<select id="g4-step" data-goal="step" style="width:100%;min-height:40px;padding:6px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff">' +
           '<option value="">— Kies vervolgstap —</option>' +
           go.step.map(function (o) { return '<option value="' + o.id + '" ' + (state.goalChoice.step === o.id ? 'selected' : '') + '>' + U.esc(o.text) + '</option>'; }).join('') + '</select>' +
-          '<label style="display:block;font-weight:700;font-size:0.83rem;margin:8px 0 3px" for="g4-alt">B. Ruimte voor keuze / passend alternatief:</label>' +
-          '<select id="g4-alt" data-goal="alt" style="width:100%;min-height:42px;padding:7px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff">' +
+          '<label style="display:block;font-weight:700;font-size:0.83rem;margin:7px 0 3px" for="g4-alt">B. Ruimte voor keuze / passend alternatief:</label>' +
+          '<select id="g4-alt" data-goal="alt" style="width:100%;min-height:40px;padding:6px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff">' +
           '<option value="">— Kies keuzeruimte —</option>' +
           go.alt.map(function (o) { return '<option value="' + o.id + '" ' + (state.goalChoice.alt === o.id ? 'selected' : '') + '>' + U.esc(o.text) + '</option>'; }).join('') + '</select>' +
-          '<label style="display:block;font-weight:700;font-size:0.83rem;margin:8px 0 3px" for="g4-eval">C. Evaluatiecriterium (opbrengstgericht werken):</label>' +
-          '<select id="g4-eval" data-goal="eval" style="width:100%;min-height:42px;padding:7px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff">' +
+          '<label style="display:block;font-weight:700;font-size:0.83rem;margin:7px 0 3px" for="g4-eval">C. Evaluatiecriterium (opbrengstgericht werken):</label>' +
+          '<select id="g4-eval" data-goal="eval" style="width:100%;min-height:40px;padding:6px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff">' +
           '<option value="">— Kies evaluatiepunt —</option>' +
           go.eval.map(function (o) { return '<option value="' + o.id + '" ' + (state.goalChoice.eval === o.id ? 'selected' : '') + '>' + U.esc(o.text) + '</option>'; }).join('') + '</select>' +
-          '<div style="margin-top:10px;padding:9px 11px;border-radius:8px;background:#F0FDFA;border:1px solid #99F6E4;font-size:0.83rem">' +
+          '<div style="margin-top:9px;padding:8px 10px;border-radius:8px;background:#F0FDFA;border:1px solid #99F6E4;font-size:0.82rem">' +
           '<strong style="color:var(--role-p2)">Concept-doelkaart (' + U.esc(v.child.name) + '):</strong> ' +
           U.esc(sTxt) + ' · <em>Keuze:</em> ' + U.esc(aTxt) + ' · <em>Evaluatie:</em> ' + U.esc(eTxt) + '</div>' +
-          '<div style="margin-top:11px"><button type="button" class="btn btn-primary" data-ver2="1">Toets aangepast tussendoel →</button></div>';
+          '<div style="margin-top:10px"><button type="button" class="btn btn-primary" data-ver2="1">Toets aangepast tussendoel →</button></div>';
       } else if (state.step === 3) {
-        trayHtml = '<h3 style="margin:0 0 5px;font-size:0.95rem">Stap 3 · VE-materiaalkast (6 objecten · proefpassen telt niet als fout)</h3>' +
-          '<p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted)">Schakel objecten in/uit (of klik op wand en tafel in de SVG) en bekijk direct de reactie van ' + U.esc(v.child.name) + ':</p>' +
-          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:7px">' +
-          state.veCabinet.map(function (tg) {
-            var on = !!state.activeToggles[tg.id];
-            return '<button type="button" class="choice-btn ' + (on ? 'selected' : '') + '" data-toggle-tbl="' + tg.id + '" aria-pressed="' + on + '">' +
-              '<span class="choice-marker">' + (on ? '✓' : '+') + '</span><span>' + U.esc(tg.label) + '</span></button>';
-          }).join('') + '</div>' +
-          '<div style="margin-top:11px"><button type="button" class="btn btn-primary" data-ver3="1">Controleer VE-opstelling →</button></div>';
+        var hypBadges = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px">' +
+          '<span class="badge ' + (ev && ev.h1Ok ? 'badge-ok' : 'badge-b1') + '">' + (ev && ev.h1Ok ? '✓ ' : '○ ') + 'Hypothese 1: ' + U.esc(v.hypLabels.h1) + '</span>' +
+          '<span class="badge ' + (ev && ev.h2Ok ? 'badge-ok' : 'badge-b1') + '">' + (ev && ev.h2Ok ? '✓ ' : '○ ') + 'Hypothese 2: ' + U.esc(v.hypLabels.h2) + '</span>' +
+          '</div>';
+
+        var provGrid = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:8px">' +
+          PROVISIONS.map(function (p) {
+            return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;background:#FAFBFD">' +
+              '<div style="font-size:0.8rem;font-weight:700;color:var(--text-main);margin-bottom:5px">' + U.esc(p.title) + '</div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+              p.opts.map(function (o) {
+                var active = state.prov[p.key] === o.id;
+                return '<button type="button" class="btn btn-sm ' + (active ? 'btn-primary' : '') + '" data-prov-key="' + p.key + '" data-prov-val="' + o.id + '" aria-pressed="' + active + '" style="font-size:0.77rem;padding:4px 8px">' + U.esc(o.label) + '</button>';
+              }).join('') +
+              '</div></div>';
+          }).join('') + '</div>';
+
+        var logBox = state.obsHistory.length > 0
+          ? '<div style="margin-top:8px;padding:7px 10px;border-radius:7px;background:#F8FAFC;border:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-main)">' +
+            '<strong>Observatielog speelruimte:</strong><br>' +
+            state.obsHistory.map(function (line) { return '<span>• ' + U.esc(line) + '</span>'; }).join('<br>') + '</div>'
+          : '';
+
+        trayHtml = '<h3 style="margin:0 0 5px;font-size:0.94rem">Stap 3 · Voorzieningen aanpassen, effect observeren &amp; gericht bijstellen</h3>' +
+          hypBadges + provGrid + logBox +
+          '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="btn btn-primary" data-obs-room="1">▶ Observeer effect op deelname</button>' +
+          (ev && ev.pass ? '<button type="button" class="btn btn-primary" data-to-step4="1">Verder naar P1/P2-overdracht →</button>' : '') +
+          '</div>';
       } else if (state.step === 4) {
         trayHtml = '<h3 style="margin:0 0 6px;font-size:0.95rem">Stap 4 · Rolverdeling P1/P2 (4 taken) &amp; AVG-veilige overdracht</h3>' +
           v.tasks.map(function (tk) {
             var r = state.taskRoles[tk.id];
-            return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;margin-bottom:6px;background:#FAFBFD">' +
-              '<div style="font-size:0.84rem;margin-bottom:5px">' + U.esc(tk.text) + '</div>' +
+            return '<div style="border:1px solid var(--border-subtle);border-radius:8px;padding:7px 10px;margin-bottom:6px;background:#FAFBFD">' +
+              '<div style="font-size:0.83rem;margin-bottom:5px">' + U.esc(tk.text) + '</div>' +
               '<div style="display:flex;gap:7px;flex-wrap:wrap">' +
               '<button type="button" class="btn btn-sm ' + (r === 'P1' ? 'btn-primary' : '') + '" data-tr-id="' + tk.id + '" data-tr-val="P1" aria-pressed="' + (r === 'P1') + '">P1 (25696 · Uitvoering)</button>' +
               '<button type="button" class="btn btn-sm ' + (r === 'P2' ? 'btn-primary' : '') + '" data-tr-id="' + tk.id + '" data-tr-val="P2" aria-pressed="' + (r === 'P2') + '">P2 (25697 · Doel &amp; regie)</button>' +
               '</div></div>';
           }).join('') +
-          '<h4 style="margin:10px 0 5px;font-size:0.89rem">Kies de overdracht naar P1-collega &amp; ouders:</h4>' +
+          '<h4 style="margin:9px 0 5px;font-size:0.88rem">Kies de overdracht naar P1-collega &amp; ouders:</h4>' +
           '<div class="choice-list">' + state.handovers.map(function (h, i) {
             var sel = state.pickedHandover === h.id;
             return '<button type="button" class="choice-btn ' + (sel ? 'selected' : '') + '" data-ho="' + h.id + '"><span class="choice-marker">' + (i + 1) + '</span><span>' + U.esc(h.text) + '</span></button>';
           }).join('') + '</div>' +
-          '<div style="margin-top:11px"><button type="button" class="btn btn-primary" data-ver4="1">Bevestig rolverdeling &amp; overdracht ✓</button></div>';
+          '<div style="margin-top:10px"><button type="button" class="btn btn-primary" data-ver4="1">Bevestig rolverdeling &amp; overdracht ✓</button></div>';
       } else {
         trayHtml = '<div class="card" style="box-shadow:none;padding:12px;border-color:var(--status-ok-border);background:var(--status-ok-bg)">' +
-          '<h3 style="margin:0 0 6px;color:var(--status-ok)">✓ P2-interventie &amp; overdracht geslaagd</h3>' +
-          '<ul style="margin:0 0 10px;padding-left:18px;font-size:0.86rem">' +
-          '<li>Belemmeringen feitelijk geanalyseerd zonder medische labels.</li>' +
-          '<li>Beredeneerd aangepast tussendoel in de zone van naaste ontwikkeling met eigen keuzeruimte en evaluatiedatum.</li>' +
+          '<h3 style="margin:0 0 6px;color:var(--status-ok)">✓ P2-interventie, bijstelling &amp; overdracht geslaagd</h3>' +
+          '<ul style="margin:0 0 10px;padding-left:18px;font-size:0.85rem">' +
+          '<li>Twee plausibele pedagogische interpretaties geformuleerd zonder te diagnosticeren.</li>' +
+          '<li>Beredeneerd tussendoel opgesteld en de voorzieningen in de speelruimte getest, geobserveerd (' + state.obsCount + 'x) en gericht bijgesteld.</li>' +
           '<li>Heldere taakverdeling tussen P1 (25696) en P2 (25697) en AVG-veilige overdracht (lokale afspraken via docent).</li></ul>' +
           '<button type="button" class="btn btn-primary" data-restart="1">↻ Opnieuw met andere ondersteuningsvraag (Variant ' + VARIANTS[(variantIndex + 1) % VARIANTS.length].id + ')</button></div>';
       }
@@ -1648,19 +1908,20 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         '</div>' +
         '<div class="workbench">' +
         '<div class="workbench-bar">' +
-        '<span class="workbench-title">🧩 VE-werktafel · ' + U.esc(v.roomName) + '</span>' +
+        '<span class="workbench-title">🧩 Speelruimte &amp; VE-voorziening · ' + U.esc(v.roomName) + '</span>' +
         '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
         '<span class="badge badge-p2">P2-K1-W7 · KD p. 28–29 · 25697</span>' +
         '<button type="button" class="btn btn-sm" data-zoom="1" aria-pressed="' + state.zoomed + '">' + (state.zoomed ? '⤡ Normaal' : '⤢ Vergroten') + '</button>' +
         '</div></div>' +
         '<div class="workbench-svg-wrap">' + renderSvg() + '</div>' +
+        metersHtml +
         '<div class="workbench-tray">' + trayHtml + '</div>' +
         '</div></div>' +
         '<aside class="cockpit-right">' +
         '<div class="side-card task-banner">' +
         '<div class="side-kicker"><span>OPDRACHT · P2 (25697 · NIV. 4)</span><span>' + U.esc(v.label) + '</span></div>' +
-        '<h2>Beredeneerd doel &amp; overdracht als P2</h2>' +
-        '<p>Analyseer herhaald afhaken zonder medische labels, bouw een beredeneerd tussendoel, richt zelf de VE-tafel in en regel rolverdeling en overdracht.</p>' +
+        '<h2>Beredeneerd doel &amp; voorziening bijstellen (P2)</h2>' +
+        '<p>Werk met twee plausibele interpretaties (zonder te diagnosticeren), stel het tussendoel op, pas zelf voorzieningen in de speelruimte aan, volg het effect op deelname en regel de overdracht.</p>' +
         '<div class="obs-mini-list">' +
         '<div class="obs-mini"><strong>Observatie (' + U.esc(v.child.name) + ')</strong><span>' + U.esc(v.obsFact) + '</span></div>' +
         '<div class="obs-mini"><strong>Plattegrond</strong><span>' + U.esc(v.floorFact) + '</span></div>' +
@@ -1670,7 +1931,7 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         '<div class="side-kicker"><span>VOORTGANG</span><span>' + Math.min(state.step - 1, 4) + ' / 4 · Fouten: ' + state.mistakes + '</span></div>' +
         '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div>' +
         '<ul class="checklist">' +
-        [{ n: 1, t: 'Feitelijke analyse (geen labels)' }, { n: 2, t: 'Beredeneerd aangepast tussendoel' }, { n: 3, t: 'VE-kast op tafel inrichten' }, { n: 4, t: 'Rollen P1/P2 & AVG-overdracht' }].map(function (st) {
+        [{ n: 1, t: '2 plausibele interpretaties (geen diagnose)' }, { n: 2, t: 'Beredeneerd aangepast tussendoel' }, { n: 3, t: 'Voorziening testen & gericht bijstellen' }, { n: 4, t: 'Rollen P1/P2 & AVG-overdracht' }].map(function (st) {
           var cls = state.step > st.n ? 'done' : (state.step === st.n ? 'active' : '');
           var f = state.stepFaults[st.n];
           return '<li class="check-row ' + cls + '"><span class="check-left"><span class="check-icon">' + (state.step > st.n ? '✓' : st.n) + '</span>' + st.t + '</span>' +
@@ -1679,7 +1940,7 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
         '</ul>' +
         '<div style="margin-top:10px"><button type="button" class="btn btn-sm" data-restart="1" style="width:100%">↻ Opnieuw (andere variant)</button></div>' +
         '</div>' +
-        '<div class="safety-card"><strong>⚠ Veiligheid &amp; AVG</strong><br>Geen medische diagnoses/labels · Privacygevoelige overdracht alleen via team/ouders · Lokale afspraken via docent.</div>' +
+        '<div class="safety-card"><strong>⚠ Veiligheid, AVG &amp; beroepsgrens</strong><br>Observeren ≠ diagnosticeren · Geen medische labels · Open zichtlijn (vier-ogen) · Stil kind ≠ betrokken · Lokale afspraken via docent.</div>' +
         '<div class="side-card"><div class="side-kicker"><span>VAKTAAL (KLIK VOOR UITLEG)</span></div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap">' + U.renderGlossaryButtons(TERMS, state.activeTerm) + '</div>' +
         (state.activeTerm ? '<div class="term-popover"><strong>' + U.esc(TERMS[state.activeTerm].label) + ':</strong> ' + U.esc(TERMS[state.activeTerm].desc) + '</div>' : '') +
@@ -1700,9 +1961,9 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
       rootEl.querySelectorAll('[data-cause]').forEach(function (b) {
         b.onclick = function () {
           var id = b.getAttribute('data-cause');
-          var i = state.pickedCauses.indexOf(id);
-          if (i !== -1) state.pickedCauses.splice(i, 1);
-          else { if (state.pickedCauses.length >= 2) state.pickedCauses.shift(); state.pickedCauses.push(id); }
+          var i = state.pickedInterps.indexOf(id);
+          if (i !== -1) state.pickedInterps.splice(i, 1);
+          else { if (state.pickedInterps.length >= 2) state.pickedInterps.shift(); state.pickedInterps.push(id); }
           U.Sound.play('step');
           render();
         };
@@ -1714,19 +1975,19 @@ html.is-embed .app-main { padding: 10px 14px 16px; }
       });
       var v2 = rootEl.querySelector('[data-ver2]');
       if (v2) v2.onclick = verifyStep2;
-      rootEl.querySelectorAll('[data-toggle-tbl], [data-svg-tbl]').forEach(function (b) {
-        var attr = b.hasAttribute('data-toggle-tbl') ? 'data-toggle-tbl' : 'data-svg-tbl';
-        var toggleIt = function () {
-          var id = b.getAttribute(attr);
-          state.activeToggles[id] = !state.activeToggles[id];
-          U.Sound.play('step');
-          render();
-        };
-        b.onclick = toggleIt;
-        b.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleIt(); } };
+      rootEl.querySelectorAll('[data-svg-prov]').forEach(function (el) {
+        var key = el.getAttribute('data-svg-prov');
+        var act = function () { cycleProvision(key); };
+        el.onclick = act;
+        el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } };
       });
-      var v3 = rootEl.querySelector('[data-ver3]');
-      if (v3) v3.onclick = verifyStep3;
+      rootEl.querySelectorAll('[data-prov-key]').forEach(function (b) {
+        b.onclick = function () { setProvision(b.getAttribute('data-prov-key'), b.getAttribute('data-prov-val')); };
+      });
+      var ob = rootEl.querySelector('[data-obs-room]');
+      if (ob) ob.onclick = observeInPlayroom;
+      var s4 = rootEl.querySelector('[data-to-step4]');
+      if (s4) s4.onclick = proceedToStep4;
       rootEl.querySelectorAll('[data-tr-id]').forEach(function (b) {
         b.onclick = function () { state.taskRoles[b.getAttribute('data-tr-id')] = b.getAttribute('data-tr-val'); U.Sound.play('step'); render(); };
       });
