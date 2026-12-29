@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefening 3 · Activiteit bijsturen als P1 — MBO College Lelystad · KD 23285</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23D84000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3EPW%3C/text%3E%3C/svg%3E">
+
+<style>
+/* MBO College Lelystad - KD 23285 Pedagogisch Werk - Cockpit & Rich SVG Styles (v2.0) */
+:root {
+  --brand-orange: #D84000;
+  --brand-orange-hover: #C12800;
+  --navy-deep: #14283D;
+  --navy-mid: #1F3B57;
+  --text-main: #36404D;
+  --text-muted: #5A6577;
+  --bg-page: #F4F5F7;
+  --bg-card: #FFFFFF;
+  --border-subtle: #DCE1E8;
+  --border-strong: #B8C2CE;
+  /* Vaktechnische / functionele kleuren (strikt gescheiden van merkoranje) */
+  --role-p1: #1D4ED8;
+  --role-p1-bg: #EFF6FF;
+  --role-p1-border: #BFDBFE;
+  --role-p2: #0F766E;
+  --role-p2-bg: #F0FDFA;
+  --role-p2-border: #99F6E4;
+  --role-b1: #475569;
+  --role-b1-bg: #F1F5F9;
+  --role-b1-border: #CBD5E1;
+  --status-ok: #166534;
+  --status-ok-bg: #ECFDF5;
+  --status-ok-border: #86EFAC;
+  --status-warn: #92400E;
+  --status-warn-bg: #FFFBEB;
+  --status-warn-border: #FCD34D;
+  --status-danger: #991B1B;
+  --status-danger-bg: #FEF2F2;
+  --status-danger-border: #FCA5A5;
+  --radius: 12px;
+  --shadow: 0 2px 6px rgba(20, 40, 61, 0.06), 0 1px 2px rgba(20, 40, 61, 0.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+  line-height: 1.46;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+/* Header & Logo */
+.app-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 18px;
+  position: static;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-lockup { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+.logo-wrap {
+  background: #FFFFFF;
+  padding: 4px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.college-logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  max-width: 108px;
+  object-fit: contain;
+}
+
+.header-meta { min-width: 0; }
+.header-kicker { font-size: 0.77rem; font-weight: 600; color: var(--text-muted); }
+.header-title { margin: 1px 0 0 0; font-size: 1.12rem; font-weight: 700; color: var(--text-main); }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-p1 { background: var(--role-p1-bg); color: var(--role-p1); border-color: var(--role-p1-border); }
+.badge-p2 { background: var(--role-p2-bg); color: var(--role-p2); border-color: var(--role-p2-border); }
+.badge-b1 { background: var(--role-b1-bg); color: var(--role-b1); border-color: var(--role-b1-border); }
+.badge-ok { background: var(--status-ok-bg); color: var(--status-ok); border-color: var(--status-ok-border); }
+.badge-warn { background: var(--status-warn-bg); color: var(--status-warn); border-color: var(--status-warn-border); }
+.badge-danger { background: var(--status-danger-bg); color: var(--status-danger); border-color: var(--status-danger-border); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  text-decoration: none;
+}
+.btn:hover:not(:disabled) { background: #ECEFF3; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--brand-orange); border-color: var(--brand-orange); color: #FFFFFF; }
+.btn-primary:hover:not(:disabled) { background: var(--brand-orange-hover); border-color: var(--brand-orange-hover); }
+.btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.83rem; }
+.btn-active { background: var(--navy-deep); border-color: var(--navy-deep); color: #FFFFFF; }
+.btn-active:hover:not(:disabled) { background: var(--navy-mid); }
+
+/* Main Container */
+.app-main { max-width: 1240px; margin: 0 auto; padding: 14px 18px 32px; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 15px 16px;
+}
+
+/* 2-Column Cockpit Layout */
+.cockpit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.cockpit.is-zoomed {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 960px) {
+  .cockpit { grid-template-columns: 1fr; }
+}
+
+.cockpit-left, .cockpit-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Live Status & Feedback Banner (ALWAYS top of workspace!) */
+.live-banner {
+  border-radius: 10px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: #FFFFFF;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.live-banner-info { border-left: 5px solid var(--navy-mid); background: #FFFFFF; }
+.live-banner-ok { border-color: var(--status-ok-border); border-left: 5px solid var(--status-ok); background: var(--status-ok-bg); color: var(--status-ok); }
+.live-banner-warn { border-color: var(--status-warn-border); border-left: 5px solid #D97706; background: var(--status-warn-bg); color: var(--status-warn); }
+.live-banner-danger { border-color: var(--status-danger-border); border-left: 5px solid #DC2626; background: var(--status-danger-bg); color: var(--status-danger); }
+
+.live-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.live-banner-body { font-size: 0.9rem; line-height: 1.42; }
+
+.hint-box {
+  background: #FFFFFF;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+/* Interactive SVG Workbench */
+.workbench {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.workbench-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #FAFBFD;
+  flex-wrap: wrap;
+}
+
+.workbench-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workbench-svg-wrap {
+  padding: 10px;
+  background: #E9EEF3;
+}
+
+.workbench-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(20, 40, 61, 0.12);
+  background: #F6F1E7;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.workbench-tray {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+}
+
+/* Interactive SVG Hotspots */
+svg .svg-hit { cursor: pointer; outline: none; transition: filter 0.12s ease; }
+svg .svg-hit:hover { filter: brightness(1.04) drop-shadow(0 2px 4px rgba(20,40,61,0.2)); }
+svg .svg-hit:focus-visible { outline: 3px solid var(--brand-orange); outline-offset: 2px; }
+
+/* Right-column Side Cards */
+.side-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  box-shadow: var(--shadow);
+}
+
+.side-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.side-card h2, .side-card h3 { margin: 0 0 6px 0; font-size: 0.98rem; }
+.side-card p { margin: 0; font-size: 0.88rem; }
+
+/* Dotted glossary terms */
+.term-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px dotted var(--brand-orange);
+  padding: 0 1px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  display: inline;
+  font-size: inherit;
+}
+.term-btn:hover { color: var(--brand-orange); }
+
+.term-popover {
+  margin-top: 8px;
+  padding: 9px 11px;
+  background: #FFF7F4;
+  border: 1px solid #FDBA96;
+  border-radius: 8px;
+  font-size: 0.84rem;
+}
+
+/* Progress Checklist (right column) */
+.checklist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  background: #FAFBFD;
+}
+.check-row.active { border-color: var(--brand-orange); background: #FFF7F4; font-weight: 700; }
+.check-row.done { border-color: var(--status-ok-border); background: var(--status-ok-bg); color: var(--status-ok); font-weight: 600; }
+.check-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.check-icon {
+  width: 21px; height: 21px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.76rem; font-weight: 700; flex-shrink: 0;
+  border: 1.5px solid var(--border-strong); background: #FFFFFF; color: var(--text-main);
+}
+.check-row.active .check-icon { border-color: var(--brand-orange); background: var(--brand-orange); color: #FFFFFF; }
+.check-row.done .check-icon { border-color: var(--status-ok); background: var(--status-ok); color: #FFFFFF; }
+
+.prog-track { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.prog-fill { height: 100%; background: var(--brand-orange); border-radius: 999px; transition: width 0.3s ease; }
+
+/* Safety Card */
+.safety-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #D97706;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.83rem;
+}
+
+/* Interactive Option Buttons & Cards */
+.choice-list { display: flex; flex-direction: column; gap: 8px; }
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 13px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.89rem;
+  line-height: 1.38;
+  transition: border-color 0.13s ease, background-color 0.13s ease;
+}
+.choice-btn:hover:not(:disabled) { border-color: var(--border-strong); background: #F8FAFC; }
+.choice-btn.selected { border-color: var(--brand-orange); background: #FFF7F4; box-shadow: 0 0 0 1px var(--brand-orange); }
+.choice-btn.marked-ok { border-color: var(--status-ok); background: var(--status-ok-bg); }
+.choice-btn.marked-err { border-color: var(--status-danger); background: var(--status-danger-bg); }
+.choice-marker {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.76rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; background: #FFFFFF;
+}
+.choice-btn.selected .choice-marker { border-color: var(--brand-orange); background: var(--brand-orange); color: #FFFFFF; }
+
+.obs-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 8px;
+  cursor: grab;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+.obs-card.selected { border-color: var(--brand-orange); background: #FFF7F4; box-shadow: 0 0 0 2px rgba(216, 64, 0, 0.2); }
+
+.drop-zone {
+  border: 2px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 82px;
+  background: #FAFBFD;
+  transition: border-color 0.14s, background-color 0.14s;
+}
+.drop-zone.drag-over, .drop-zone:hover { border-color: var(--brand-orange); background: #FFF7F4; }
+
+/* Meters */
+.meter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+@media (max-width: 640px) { .meter-grid { grid-template-columns: 1fr; } }
+.meter-item { background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 7px 10px; }
+.meter-label { font-size: 0.77rem; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+.meter-track { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease, background-color 0.25s ease; }
+
+/* Observation mini-cards */
+.obs-mini-list { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+.obs-mini {
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.83rem;
+}
+.obs-mini strong { display: block; margin-bottom: 2px; font-size: 0.86rem; }
+
+/* Palette & Floor slots */
+.item-palette { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 9px; }
+.palette-btn {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.palette-btn.active { border-color: var(--brand-orange); background: #FFF7F4; color: var(--brand-orange); }
+.palette-btn.placed { background: var(--status-ok-bg); border-color: var(--status-ok-border); color: var(--status-ok); }
+
+.slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+@media (max-width: 600px) { .slot-grid { grid-template-columns: repeat(2, 1fr); } }
+.slot-btn {
+  min-height: 54px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--border-strong);
+  background: #FAFBFD;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.slot-btn.filled { border-style: solid; border-color: #64748B; background: #FFFFFF; }
+.slot-btn.target-highlight { border-color: var(--brand-orange); background: #FFF7F4; }
+
+/* Menu Hero (index.html — lightweight illustrated SVG hero!) */
+.menu-hero {
+  background: linear-gradient(125deg, #13283D 0%, #1E3E5B 55%, #274D6E 100%);
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 1.15fr);
+  gap: 0;
+  box-shadow: 0 6px 20px rgba(20, 40, 61, 0.14);
+  margin-bottom: 16px;
+  color: #FFFFFF;
+}
+@media (max-width: 860px) { .menu-hero { grid-template-columns: 1fr; } }
+
+.hero-copy {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #FBD38D;
+}
+.hero-kicker::before {
+  content: "";
+  width: 22px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--brand-orange);
+}
+.hero-copy h2 { margin: 0; font-size: clamp(1.55rem, 2.5vw, 2.1rem); line-height: 1.08; color: #FFFFFF; }
+.hero-copy p { margin: 0; font-size: 0.94rem; color: #E2ECF5; max-width: 44ch; }
+
+.hero-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+.hero-pill-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.1);
+  color: #FFFFFF;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s, border-color 0.14s;
+}
+.hero-pill-btn:hover { background: var(--brand-orange); border-color: var(--brand-orange); }
+.hero-pill-btn.proef { background: #F6AD55; color: #13283D; border-color: #F6AD55; }
+.hero-pill-btn.proef:hover { background: #FFFFFF; border-color: #FFFFFF; }
+
+.hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px 12px 0;
+}
+@media (max-width: 860px) { .hero-art { padding: 0 14px 14px; } }
+.hero-art svg { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.22); display: block; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.menu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--navy-mid);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.menu-card.role-p1 { border-top-color: var(--role-p1); }
+.menu-card.role-p2 { border-top-color: var(--role-p2); }
+.menu-card.role-proef { border-top-color: var(--brand-orange); }
+.menu-card h3 { margin: 4px 0 3px; font-size: 1.03rem; }
+.menu-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Certificate */
+.certificate-box {
+  background: #FFFFFF;
+  border: 3px solid var(--brand-orange);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 4px 14px rgba(20, 40, 61, 0.1);
+}
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.cert-name-input {
+  width: 100%;
+  max-width: 380px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.cert-print-name { display: none; font-size: 1.35rem; font-weight: 700; margin: 6px 0; }
+.cert-score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.cert-score-card { background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; }
+
+/* Footer */
+.app-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 18px 24px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Embed mode (?embed=true or inside iframe) */
+html.is-embed .app-footer,
+html.is-embed .hide-in-embed { display: none !important; }
+html.is-embed .app-header { padding: 7px 14px; }
+html.is-embed .app-main { padding: 10px 14px 16px; }
+
+/* Functional SVG animation */
+@keyframes softPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes dashFlow { to { stroke-dashoffset: -28; } }
+.svg-pulse { animation: softPulse 1.7s ease-in-out infinite; }
+.svg-flow { animation: dashFlow 1.6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-pulse, .svg-flow { animation: none !important; }
+}
+
+/* Print / Save as PDF */
+@media print {
+  body { background: #FFFFFF !important; color: #111827 !important; }
+  .app-header, .app-footer, .no-print, .live-banner, .cockpit-right, .workbench, .safety-card { display: none !important; }
+  .app-main { padding: 0 !important; max-width: 100% !important; }
+  .cockpit { display: block !important; }
+  .certificate-box { border: 2px solid #D84000 !important; box-shadow: none !important; margin: 0 !important; padding: 24px !important; page-break-inside: avoid; }
+  .cert-name-input, .cert-name-label-hint { display: none !important; }
+  .cert-print-name { display: block !important; }
+}
+
+</style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-lockup">
+      <div class="logo-wrap"><img src="data:image/png;base64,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" alt="MBO College Lelystad" class="college-logo" width="170" height="76"></div>
+      <div class="header-meta">
+        <div class="header-kicker">KD 23285 Pedagogisch Werk · Profielen 25696 (niv. 3) &amp; 25697 (niv. 4)</div>
+        <h1 class="header-title">Oefening 3 · Activiteit bijsturen als P1</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" id="sound-toggle" aria-pressed="true">🔊 Geluid: aan</button>
+    </div>
+  </div>
+</header>
+<main class="app-main">
+  <div id="game-root"></div>
+</main>
+<footer class="app-footer">
+  <span>MBO College Lelystad · ROC van Flevoland · KD 23285 Pedagogisch Werk (Gewijzigd 2021)</span>
+  <span>Alleen fictieve gegevens · Lokale afspraken via de docent</span>
+</footer>
+<script>
+/* Shared v2.0 utilities, sound engine, rich pediatric SVG art & 2-column cockpit helpers */
+(function (global) {
+  'use strict';
+
+  function detectEmbed() {
+    var params = new URLSearchParams(window.location.search);
+    var inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+    if (params.get('embed') === 'true' || inIframe) {
+      document.documentElement.classList.add('is-embed');
+      return true;
+    }
+    return false;
+  }
+
+  var Sound = {
+    enabled: true,
+    ctx: null,
+    initCtx: function () {
+      if (!this.ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(function () {});
+      }
+    },
+    play: function (kind) {
+      if (!this.enabled) return;
+      try {
+        this.initCtx();
+        if (!this.ctx) return;
+        var now = this.ctx.currentTime;
+        var osc = this.ctx.createOscillator();
+        var gain = this.ctx.createGain();
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        gain.gain.setValueAtTime(0.001, now);
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.11);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (kind === 'danger') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(172, now + 0.18);
+          gain.gain.linearRampToValueAtTime(0.075, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (kind === 'warn') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.linearRampToValueAtTime(288, now + 0.14);
+          gain.gain.linearRampToValueAtTime(0.05, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.21);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.linearRampToValueAtTime(0.035, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now); osc.stop(now + 0.11);
+        }
+      } catch (e) {}
+    },
+    toggle: function (btn) {
+      this.enabled = !this.enabled;
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(this.enabled));
+        btn.textContent = this.enabled ? '🔊 Geluid: aan' : '🔇 Geluid: uit';
+      }
+      if (this.enabled) this.play('step');
+    }
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function shuffle(arr, seed) {
+    var out = arr.slice();
+    var s = (seed == null ? Date.now() : seed) >>> 0;
+    for (var i = out.length - 1; i > 0; i--) {
+      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+      var j = s % (i + 1);
+      var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  function svgDefs() {
+    return '<defs>' +
+      '<linearGradient id="woodFloor" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#F7F1E5"/><stop offset="100%" stop-color="#EFE5D2"/></linearGradient>' +
+      '<linearGradient id="birchWood" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#E7C9A1"/><stop offset="100%" stop-color="#CFA572"/></linearGradient>' +
+      '<linearGradient id="darkWood" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#7C4D2B"/><stop offset="100%" stop-color="#58341B"/></linearGradient>' +
+      '<linearGradient id="glassWin" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0%" stop-color="#BAE6FD"/><stop offset="50%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#93C5FD"/></linearGradient>' +
+      '<linearGradient id="daylightGlow" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.48"/><stop offset="100%" stop-color="#FEF9C3" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="corkBoard" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#D9A875"/><stop offset="100%" stop-color="#BC8650"/></linearGradient>' +
+      '<linearGradient id="sightConeOk" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#22C55E" stop-opacity="0.22"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0.02"/></linearGradient>' +
+      '<linearGradient id="sightConeBad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#EF4444" stop-opacity="0.32"/><stop offset="100%" stop-color="#EF4444" stop-opacity="0.05"/></linearGradient>' +
+      '<filter id="softShadow" x="-12%" y="-12%" width="128%" height="132%">' +
+      '<feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#1E293B" flood-opacity="0.14"/></filter>' +
+      '</defs>';
+  }
+
+  /* Rich 760x440 daycare room base frame */
+  function svgRoomFrame(opts) {
+    opts = opts || {};
+    var title = esc(opts.roomName || 'Groepsruimte');
+    var labelW = Math.max(175, Math.min(310, (opts.roomName || 'Groepsruimte').length * 6.2 + 28));
+    var winBlocked = !!opts.windowBlocked;
+    var showWindowCone = !!opts.showWindowCone;
+
+    var corridor = winBlocked
+      ? '<rect x="245" y="4" width="270" height="16" rx="3" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.5"/>' +
+        '<text x="380" y="15" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">⚠ Gangraam geblokkeerd (vier-ogen!)</text>'
+      : '<rect x="245" y="5" width="270" height="14" rx="3" fill="url(#glassWin)" stroke="#2563EB" stroke-width="1.4"/>' +
+        '<text x="380" y="15" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E3A8A">Gangraam · open zichtlijn (vier-ogen)</text>';
+
+    var windowCone = '';
+    if (showWindowCone) {
+      windowCone = winBlocked
+        ? '<polygon points="270,22 490,22 455,68 305,68" fill="url(#sightConeBad)"/>' +
+          '<line x1="305" y1="68" x2="455" y2="68" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 3"/>'
+        : '<polygon points="265,20 495,20 620,255 140,255" fill="url(#sightConeOk)" pointer-events="none"/>';
+    }
+
+    return svgDefs() +
+      '<rect x="0" y="0" width="760" height="440" fill="url(#woodFloor)"/>' +
+      /* Warm wood floor plank seams */
+      '<g stroke="#DECFAF" stroke-width="1" opacity="0.72">' +
+      '<line x1="14" y1="68" x2="746" y2="68"/><line x1="14" y1="128" x2="746" y2="128"/>' +
+      '<line x1="14" y1="188" x2="746" y2="188"/><line x1="14" y1="248" x2="746" y2="248"/>' +
+      '<line x1="14" y1="308" x2="746" y2="308"/><line x1="14" y1="368" x2="746" y2="368"/>' +
+      '</g>' +
+      /* Soft daylight sunbeams from left windows */
+      '<polygon points="16,74 115,58 115,196 16,184" fill="url(#daylightGlow)" pointer-events="none"/>' +
+      '<polygon points="16,246 115,232 115,374 16,360" fill="url(#daylightGlow)" pointer-events="none"/>' +
+      /* Outer room walls */
+      '<rect x="12" y="18" width="736" height="408" rx="8" fill="none" stroke="#334155" stroke-width="5"/>' +
+      '<rect x="15" y="21" width="730" height="402" rx="6" fill="none" stroke="#94A3B8" stroke-width="1"/>' +
+      corridor + windowCone +
+      /* Daylight windows left */
+      '<rect x="7" y="76" width="10" height="106" rx="2" fill="url(#glassWin)" stroke="#0284C7" stroke-width="1.2"/>' +
+      '<rect x="7" y="248" width="10" height="106" rx="2" fill="url(#glassWin)" stroke="#0284C7" stroke-width="1.2"/>' +
+      '<text x="27" y="129" font-size="9" font-weight="600" fill="#0369A1" transform="rotate(-90 27 129)" text-anchor="middle">Buitenraam</text>' +
+      /* Entrance door bottom-right */
+      '<line x1="658" y1="426" x2="718" y2="426" stroke="#EFE5D2" stroke-width="7"/>' +
+      '<path d="M 658 426 A 54 54 0 0 1 712 372 L 712 426" fill="#FFFFFF" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 3"/>' +
+      '<text x="688" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Deur</text>' +
+      /* Room plaque top-left */
+      '<rect x="26" y="26" width="' + Math.round(labelW) + '" height="22" rx="5" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#softShadow)"/>' +
+      '<text x="' + Math.round(26 + labelW / 2) + '" y="40.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">' + title + '</text>';
+  }
+
+  /* Rich furniture illustration for floorplan zones */
+  function svgZoneArt(zoneId, x, y, w, h, opts) {
+    opts = opts || {};
+    var out = '';
+    if (zoneId === 'rust') {
+      out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#E6F4EC" stroke="#3B8765" stroke-width="2" filter="url(#softShadow)"/>';
+      // Soft oval rug
+      out += '<ellipse cx="' + (x + w * 0.5) + '" cy="' + (y + h * 0.62) + '" rx="' + (w * 0.38) + '" ry="' + (h * 0.28) + '" fill="#C7E8D5" stroke="#7CC0A0" stroke-width="1.5"/>';
+      // Low wooden bookcase left
+      out += '<rect x="' + (x + 12) + '" y="' + (y + 32) + '" width="44" height="22" rx="3" fill="url(#birchWood)" stroke="#8B5E34" stroke-width="1.2"/>';
+      if (opts.hasQuietMat !== false) {
+        out += '<rect x="' + (x + 16) + '" y="' + (y + 35) + '" width="8" height="15" rx="1" fill="#D97706"/>';
+        out += '<rect x="' + (x + 26) + '" y="' + (y + 34) + '" width="8" height="16" rx="1" fill="#2563EB"/>';
+        out += '<rect x="' + (x + 36) + '" y="' + (y + 36) + '" width="8" height="14" rx="1" fill="#16A34A"/>';
+        out += '<rect x="' + (x + 46) + '" y="' + (y + 35) + '" width="7" height="15" rx="1" fill="#9333EA"/>';
+      } else {
+        out += '<text x="' + (x + 34) + '" y="' + (y + 46) + '" text-anchor="middle" font-size="7.5" fill="#78350F">Leeg</text>';
+      }
+      // Two cozy floor cushions right
+      out += '<rect x="' + (x + w - 58) + '" y="' + (y + h - 38) + '" width="44" height="24" rx="10" fill="#6BB697" stroke="#2D6A4F" stroke-width="1.2"/>';
+      out += '<rect x="' + (x + 14) + '" y="' + (y + h - 36) + '" width="36" height="22" rx="9" fill="#94D2BD" stroke="#2D6A4F" stroke-width="1.2"/>';
+      out += '<rect x="' + (x + 10) + '" y="' + (y + 6) + '" width="' + (w - 20) + '" height="18" rx="5" fill="#1B4332"/>';
+      out += '<text x="' + (x + w / 2) + '" y="' + (y + 18.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">' + esc(opts.label || 'Rust- & leeshoek') + '</text>';
+    } else if (zoneId === 'bouw') {
+      out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#FEF3E2" stroke="#D97706" stroke-width="2" filter="url(#softShadow)"/>';
+      // Play mat
+      out += '<rect x="' + (x + 16) + '" y="' + (y + 36) + '" width="' + (w - 32) + '" height="' + (h - 48) + '" rx="8" fill="#FDE6C4" stroke="#E5A952" stroke-dasharray="4 3"/>';
+      // Wooden block crate left + colorful blocks
+      out += '<rect x="' + (x + 18) + '" y="' + (y + h - 42) + '" width="48" height="26" rx="3" fill="url(#birchWood)" stroke="#92400E" stroke-width="1.3"/>';
+      out += '<rect x="' + (x + 24) + '" y="' + (y + h - 50) + '" width="16" height="16" rx="2" fill="#EA580C" stroke="#7C2D12"/>';
+      out += '<rect x="' + (x + 42) + '" y="' + (y + h - 48) + '" width="18" height="14" rx="2" fill="#2563EB" stroke="#1E3A8A"/>';
+      out += '<polygon points="' + (x + 28) + ',' + (y + h - 50) + ' ' + (x + 38) + ',' + (y + h - 65) + ' ' + (x + 48) + ',' + (y + h - 50) + '" fill="#EAB308" stroke="#854D0E"/>';
+      // Second block stack right
+      out += '<rect x="' + (x + w - 54) + '" y="' + (y + h - 36) + '" width="22" height="18" rx="2" fill="#16A34A" stroke="#14532D"/>';
+      out += '<rect x="' + (x + w - 34) + '" y="' + (y + h - 30) + '" width="16" height="12" rx="2" fill="#DC2626" stroke="#7F1D1D"/>';
+      out += '<rect x="' + (x + 10) + '" y="' + (y + 6) + '" width="' + (w - 20) + '" height="18" rx="5" fill="#92400E"/>';
+      out += '<text x="' + (x + w / 2) + '" y="' + (y + 18.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">' + esc(opts.label || 'Bouw- & beweegzone') + '</text>';
+    } else if (zoneId === 'tafel') {
+      out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#EBF2FC" stroke="#3B6FB6" stroke-width="2" filter="url(#softShadow)"/>';
+      // 4 chairs around table
+      var cx = x + w / 2, cy = y + h * 0.62;
+      out += '<circle cx="' + (cx - 46) + '" cy="' + (cy - 18) + '" r="9" fill="#93C5FD" stroke="#1D4ED8"/>';
+      out += '<circle cx="' + (cx + 46) + '" cy="' + (cy - 18) + '" r="9" fill="#93C5FD" stroke="#1D4ED8"/>';
+      out += '<circle cx="' + (cx - 46) + '" cy="' + (cy + 18) + '" r="9" fill="#93C5FD" stroke="#1D4ED8"/>';
+      out += '<circle cx="' + (cx + 46) + '" cy="' + (cy + 18) + '" r="9" fill="#93C5FD" stroke="#1D4ED8"/>';
+      // Wooden activity table
+      out += '<rect x="' + (cx - 50) + '" y="' + (cy - 22) + '" width="100" height="44" rx="9" fill="url(#birchWood)" stroke="#8B5E34" stroke-width="1.5"/>';
+      // Paper & paint pots
+      out += '<rect x="' + (cx - 38) + '" y="' + (cy - 12) + '" width="24" height="18" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>';
+      out += '<circle cx="' + (cx + 8) + '" cy="' + (cy - 4) + '" r="4.5" fill="#EF4444"/><circle cx="' + (cx + 20) + '" cy="' + (cy - 4) + '" r="4.5" fill="#3B82F6"/><circle cx="' + (cx + 32) + '" cy="' + (cy - 4) + '" r="4.5" fill="#22C55E"/>';
+      if (opts.hasDangerMat) {
+        out += '<rect x="' + (cx - 36) + '" y="' + (cy + 4) + '" width="72" height="16" rx="4" fill="#FEF2F2" stroke="#DC2626"/>';
+        out += '<text x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#991B1B">⚠ Kleine kralen!</text>';
+      }
+      out += '<rect x="' + (x + 10) + '" y="' + (y + 6) + '" width="' + (w - 20) + '" height="18" rx="5" fill="#1E3A5F"/>';
+      out += '<text x="' + (x + w / 2) + '" y="' + (y + 18.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">' + esc(opts.label || 'Activiteitentafel') + '</text>';
+    } else if (zoneId === 'kast') {
+      var isHigh = !!opts.isHigh;
+      out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#F1F5F9" stroke="' + (isHigh ? '#991B1B' : '#64748B') + '" stroke-width="2" filter="url(#softShadow)"/>';
+      if (isHigh) {
+        out += '<rect x="' + (x + 22) + '" y="' + (y + 34) + '" width="' + (w - 44) + '" height="' + (h - 50) + '" rx="5" fill="url(#darkWood)" stroke="#451A03" stroke-width="1.8"/>';
+        out += '<line x1="' + (x + w / 2) + '" y1="' + (y + 34) + '" x2="' + (x + w / 2) + '" y2="' + (y + h - 16) + '" stroke="#451A03" stroke-width="1.5"/>';
+        out += '<text x="' + (x + w / 2) + '" y="' + (y + h * 0.62) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#FEF3C7">Hoge dichte kast (180 cm)</text>';
+      } else {
+        out += '<rect x="' + (x + 24) + '" y="' + (y + 42) + '" width="' + (w - 48) + '" height="44" rx="5" fill="url(#birchWood)" stroke="#8B5E34" stroke-width="1.5"/>';
+        out += '<rect x="' + (x + 32) + '" y="' + (y + 50) + '" width="34" height="26" rx="4" fill="#3B82F6"/><rect x="' + (x + 74) + '" y="' + (y + 50) + '" width="34" height="26" rx="4" fill="#10B981"/><rect x="' + (x + 116) + '" y="' + (y + 50) + '" width="34" height="26" rx="4" fill="#F59E0B"/>';
+        out += '<text x="' + (x + w / 2) + '" y="' + (y + h - 14) + '" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">Lage open kast (80 cm · vrij zicht)</text>';
+      }
+      out += '<rect x="' + (x + 10) + '" y="' + (y + 6) + '" width="' + (w - 20) + '" height="18" rx="5" fill="#334155"/>';
+      out += '<text x="' + (x + w / 2) + '" y="' + (y + 18.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Materiaalkast</text>';
+    }
+    return out;
+  }
+
+  /* Expressive, distinct child illustration with clear posture & zero overlap badge */
+  function svgChild(opts) {
+    var x = opts.x, y = opts.y;
+    var name = esc(opts.name || '');
+    var shirt = opts.shirt || '#4B83A8';
+    var skin = opts.skin || '#F2C6A0';
+    var hair = opts.hair || '#5A3E2B';
+    var hairStyle = opts.hairStyle || 'bob'; // bob | curls | short | pigtails
+    var mood = opts.mood || 'neutral'; // engaged | neutral | overwhelmed | quiet_disengaged | caution
+    var badgeText = esc(opts.status || '');
+    var hasWalker = !!opts.walker;
+    var scale = opts.toddler ? 0.86 : 1;
+
+    var ringColor = '#94A3B8';
+    var eyes = '<circle cx="-4.2" cy="-2.5" r="1.7" fill="#1E293B"/><circle cx="4.2" cy="-2.5" r="1.7" fill="#1E293B"/>';
+    var mouth = '<path d="M -4.5 4 Q 0 7.5 4.5 4" fill="none" stroke="#36404D" stroke-width="1.8" stroke-linecap="round"/>';
+    var arms = '<path d="M -11 13 L -17 22 M 11 13 L 17 22" stroke="' + shirt + '" stroke-width="4.5" stroke-linecap="round"/>';
+    var extras = '';
+
+    if (mood === 'engaged') {
+      ringColor = '#16A34A';
+      mouth = '<path d="M -5.5 3 Q 0 9.5 5.5 3" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round"/>';
+      arms = '<path d="M -11 13 L -19 7 M 11 13 L 20 8" stroke="' + shirt + '" stroke-width="4.5" stroke-linecap="round"/>';
+      extras = '<circle cx="19" cy="-16" r="7" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.6"/>' +
+               '<text x="19" y="-12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✓</text>';
+    } else if (mood === 'overwhelmed') {
+      ringColor = '#DC2626';
+      mouth = '<path d="M -5 7 Q 0 2.5 5 7" fill="none" stroke="#991B1B" stroke-width="2" stroke-linecap="round"/>';
+      // Hands up to ears!
+      arms = '<path d="M -11 13 Q -19 5 -13 -2 M 11 13 Q 19 5 13 -2" fill="none" stroke="' + shirt + '" stroke-width="4.2" stroke-linecap="round"/>' +
+             '<circle cx="-13" cy="-2" r="3.2" fill="' + skin + '"/><circle cx="13" cy="-2" r="3.2" fill="' + skin + '"/>';
+      extras = '<path d="M -21 -8 Q -27 -2 -21 4 M 21 -8 Q 27 -2 21 4" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" class="svg-pulse"/>' +
+               '<circle cx="21" cy="-17" r="7.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>' +
+               '<text x="21" y="-13.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991B1B">!</text>';
+    } else if (mood === 'quiet_disengaged') {
+      ringColor = '#D97706';
+      // Downcast eyes + hunched shoulders
+      eyes = '<path d="M -6 -2 Q -4 0 -2 -2 M 2 -2 Q 4 0 6 -2" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>';
+      mouth = '<line x1="-4.5" y1="5.5" x2="4.5" y2="5.5" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>';
+      arms = '<path d="M -10 14 Q -12 22 -5 23 M 10 14 Q 12 22 5 23" fill="none" stroke="' + shirt + '" stroke-width="4.2" stroke-linecap="round"/>';
+      extras = '<circle cx="19" cy="-16" r="7.5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>' +
+               '<text x="19" y="-12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">…</text>';
+    } else if (mood === 'caution') {
+      ringColor = '#D97706';
+      mouth = '<path d="M -4 5.5 Q 0 3.5 4 5.5" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>';
+    }
+
+    var hairSvg = '';
+    if (hairStyle === 'curls') {
+      hairSvg = '<circle cx="-9" cy="-10" r="5.5" fill="' + hair + '"/><circle cx="0" cy="-14" r="6" fill="' + hair + '"/><circle cx="9" cy="-10" r="5.5" fill="' + hair + '"/><circle cx="-12" cy="-3" r="4" fill="' + hair + '"/><circle cx="12" cy="-3" r="4" fill="' + hair + '"/>';
+    } else if (hairStyle === 'pigtails') {
+      hairSvg = '<circle cx="-14" cy="-6" r="5" fill="' + hair + '"/><circle cx="14" cy="-6" r="5" fill="' + hair + '"/><path d="M -12 -4 Q -10 -17 0 -16 Q 10 -17 12 -4 Q 6 -10 0 -10 Q -6 -10 -12 -4 Z" fill="' + hair + '"/>';
+    } else if (hairStyle === 'short') {
+      hairSvg = '<path d="M -11 -5 Q -8 -16 0 -15 Q 9 -16 11 -5 Q 5 -11 0 -10 Q -6 -11 -11 -5 Z" fill="' + hair + '"/>';
+    } else {
+      hairSvg = '<path d="M -13 2 Q -14 -16 0 -16 Q 14 -16 13 2 Q 10 -9 0 -10 Q -10 -9 -13 2 Z" fill="' + hair + '"/>';
+    }
+
+    var walkerSvg = hasWalker
+      ? '<g transform="translate(18, 10)"><path d="M -3 0 L 13 0 L 15 19 M -3 0 L -1 19 M -2 9 L 14 9" fill="none" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/><circle cx="-1" cy="20" r="2.5" fill="#1E293B"/><circle cx="15" cy="20" r="2.5" fill="#1E293B"/></g>'
+      : '';
+
+    var labelW = Math.max(76, Math.max(name.length, badgeText.length) * 5.6 + 14);
+    return '' +
+      '<g transform="translate(' + x + ',' + y + ') scale(' + scale + ')" ' + (opts.hitAttr || '') + '>' +
+      '<ellipse cx="0" cy="30" rx="18" ry="5.5" fill="rgba(20,40,61,0.14)"/>' +
+      '<circle cx="0" cy="4" r="25" fill="#FFFFFF" fill-opacity="0.45" stroke="' + ringColor + '" stroke-width="2.2" stroke-dasharray="' + (mood === 'engaged' ? 'none' : '4 3') + '"/>' +
+      arms +
+      '<rect x="-11" y="9" width="22" height="19" rx="7" fill="' + shirt + '" stroke="#1E293B" stroke-opacity="0.18"/>' +
+      '<circle cx="0" cy="-2" r="12" fill="' + skin + '" stroke="#36404D" stroke-width="1.2"/>' +
+      hairSvg + eyes + mouth + walkerSvg + extras +
+      '<rect x="' + (-labelW / 2) + '" y="32" width="' + labelW + '" height="' + (badgeText ? 28 : 16) + '" rx="5" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="1.1"/>' +
+      '<text x="0" y="43.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">' + name + '</text>' +
+      (badgeText ? '<text x="0" y="55" text-anchor="middle" font-size="8.6" fill="' + ringColor + '" font-weight="700">' + badgeText + '</text>' : '') +
+      '</g>';
+  }
+
+  function svgStaff(x, y, label, role, coneOpts) {
+    var fill = role === 'P2' ? '#0F766E' : '#1D4ED8';
+    var cone = '';
+    if (coneOpts && coneOpts.points) {
+      cone = '<polygon points="' + coneOpts.points + '" fill="' + (coneOpts.danger ? 'url(#sightConeBad)' : 'url(#sightConeOk)') + '" pointer-events="none"/>';
+    }
+    return cone +
+      '<g transform="translate(' + x + ',' + y + ')" filter="url(#softShadow)">' +
+      '<ellipse cx="0" cy="29" rx="16" ry="5" fill="rgba(20,40,61,0.16)"/>' +
+      '<rect x="-13" y="6" width="26" height="22" rx="8" fill="' + fill + '"/>' +
+      '<circle cx="0" cy="-6" r="11" fill="#F3CBA5" stroke="#36404D" stroke-width="1.2"/>' +
+      '<path d="M -11 -8 Q 0 -20 11 -8 Z" fill="#1E293B"/>' +
+      '<circle cx="-3.5" cy="-6" r="1.5" fill="#1E293B"/><circle cx="3.5" cy="-6" r="1.5" fill="#1E293B"/>' +
+      '<path d="M -4 -1 Q 0 3 4 -1" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<rect x="-38" y="31" width="76" height="17" rx="4.5" fill="' + fill + '"/>' +
+      '<text x="0" y="42.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">' + esc(label) + '</text>' +
+      '</g>';
+  }
+
+  /* Small-parts safety choke tester cylinder (Ø 3,17 cm) */
+  function svgChokeTester(x, y, matLabel, isDanger) {
+    var statusColor = isDanger ? '#DC2626' : '#16A34A';
+    var statusBg = isDanger ? '#FEF2F2' : '#ECFDF5';
+    var itemArt = isDanger
+      ? '<circle cx="36" cy="54" r="6" fill="#EF4444" stroke="#7F1D1D" class="svg-pulse"/><path d="M 36 30 L 36 45" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2"/>'
+      : '<rect x="19" y="18" width="34" height="18" rx="4" fill="#22C55E" stroke="#14532D" stroke-width="1.4"/>';
+    return '<g transform="translate(' + x + ',' + y + ')" filter="url(#softShadow)">' +
+      '<rect x="0" y="0" width="210" height="78" rx="8" fill="#FFFFFF" stroke="' + statusColor + '" stroke-width="1.8"/>' +
+      '<rect x="14" y="26" width="44" height="40" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="1.6"/>' +
+      '<ellipse cx="36" cy="26" rx="22" ry="6" fill="#CBD5E1" stroke="#475569" stroke-width="1.4"/>' +
+      itemArt +
+      '<text x="68" y="20" font-size="9.5" font-weight="700" fill="#1E293B">Testkoker (Ø 3,17 cm)</text>' +
+      '<text x="68" y="35" font-size="8.8" fill="#475569">' + esc(matLabel) + '</text>' +
+      '<rect x="68" y="44" width="132" height="22" rx="4" fill="' + statusBg + '" stroke="' + statusColor + '"/>' +
+      '<text x="134" y="58.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="' + statusColor + '">' + (isDanger ? '⚠ Past erin: verstikkingsgevaar!' : '✓ Te groot: veilig voor 2 jr') + '</text>' +
+      '</g>';
+  }
+
+  /* Lightweight custom illustrated SVG Hero for index.html (De speelgroep) */
+  function svgHeroScene() {
+    return '<svg viewBox="0 0 460 230" role="img" aria-label="Geïllustreerde speelgroep met pedagogisch medewerker en kinderen">' +
+      svgDefs() +
+      '<rect x="0" y="0" width="460" height="230" rx="10" fill="url(#woodFloor)"/>' +
+      /* Sunlit back wall & window */
+      '<rect x="0" y="0" width="460" height="122" fill="#FFFDF8"/>' +
+      '<rect x="18" y="14" width="115" height="82" rx="6" fill="url(#glassWin)" stroke="#60A5FA" stroke-width="2"/>' +
+      '<line x1="75" y1="14" x2="75" y2="96" stroke="#FFFFFF" stroke-width="3"/><line x1="18" y1="55" x2="133" y2="55" stroke="#FFFFFF" stroke-width="3"/>' +
+      /* Low wooden toy shelf right */
+      '<rect x="302" y="48" width="140" height="72" rx="5" fill="url(#birchWood)" stroke="#8B5E34" stroke-width="1.6"/>' +
+      '<rect x="312" y="58" width="34" height="22" rx="3" fill="#3B82F6"/><rect x="354" y="58" width="34" height="22" rx="3" fill="#10B981"/><rect x="396" y="58" width="34" height="22" rx="3" fill="#F59E0B"/>' +
+      '<rect x="312" y="88" width="54" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/><text x="339" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">Boeken</text>' +
+      '<rect x="374" y="88" width="56" height="22" rx="3" fill="#E6F4EC" stroke="#4A9375"/><text x="402" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#164E38">Keuzes</text>' +
+      /* Soft play rug */
+      '<ellipse cx="220" cy="178" rx="175" ry="44" fill="#E6F4EC" stroke="#7CC0A0" stroke-width="2"/>' +
+      /* Wooden blocks in center */
+      '<rect x="196" y="168" width="22" height="20" rx="2" fill="#2563EB" stroke="#1E3A8A"/>' +
+      '<rect x="220" y="168" width="22" height="20" rx="2" fill="#EAB308" stroke="#854D0E"/>' +
+      '<polygon points="194,168 219,144 244,168" fill="#D84000" stroke="#9A2E00"/>' +
+      /* P1 Staff crouching at eye level + 3 distinct children */
+      svgStaff(220, 108, 'Begeleider', 'P1') +
+      svgChild({ x: 112, y: 146, name: 'Mila', shirt: '#5B8E7D', hair: '#4A3728', hairStyle: 'bob', skin: '#F4CEAD', mood: 'engaged' }) +
+      svgChild({ x: 328, y: 146, name: 'Sami', shirt: '#9A6FB0', hair: '#1F2937', hairStyle: 'curls', skin: '#C98E63', mood: 'engaged' }) +
+      svgChild({ x: 408, y: 150, name: 'Noah', shirt: '#3B82A6', hair: '#7C4D2B', hairStyle: 'short', skin: '#ECC09B', walker: true, mood: 'engaged' }) +
+      /* Subtle label top center */
+      '<rect x="148" y="14" width="142" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+      '<text x="219" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">De speelgroep · 2–4 jr</text>' +
+      '</svg>';
+  }
+
+  /* Format glossary clickable terms inside short text */
+  function renderGlossaryButtons(terms, activeTermKey) {
+    return Object.keys(terms).map(function (k) {
+      var active = activeTermKey === k;
+      return '<button type="button" class="btn btn-sm ' + (active ? 'btn-active' : '') + '" data-term="' + esc(k) + '" aria-pressed="' + active + '">' + esc(terms[k].label) + '</button>';
+    }).join('');
+  }
+
+  function formatDateNL() {
+    try {
+      return new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) {
+      return '2026';
+    }
+  }
+
+  /* Compact acoustic/noise meter near quiet corner (only lights up on probe or test) */
+  function svgSoundMeter(x, y, dbLevel, stateKind) {
+    var col = stateKind === 'ok' ? '#16A34A' : (stateKind === 'warn' ? '#D97706' : (stateKind === 'bad' ? '#DC2626' : '#64748B'));
+    var bg = stateKind === 'ok' ? '#ECFDF5' : (stateKind === 'warn' ? '#FFFBEB' : (stateKind === 'bad' ? '#FEF2F2' : '#F8FAFC'));
+    var lbl = stateKind === 'idle' ? 'Geluidsmeter · klaar' : (dbLevel + ' dB · ' + (stateKind === 'ok' ? 'Rustig' : (stateKind === 'warn' ? 'Onrustig' : 'Te luid!')));
+    var bars = [1, 2, 3, 4, 5].map(function (i) {
+      var active = stateKind !== 'idle' && ((stateKind === 'ok' && i <= 2) || (stateKind === 'warn' && i <= 3) || (stateKind === 'bad' && i <= 5));
+      var bh = 3 + i * 2.6;
+      return '<rect x="' + (10 + (i - 1) * 7.5) + '" y="' + (21 - bh).toFixed(1) + '" width="5" height="' + bh.toFixed(1) + '" rx="1.2" fill="' + (active ? col : '#CBD5E1') + '"/>';
+    }).join('');
+    return '<g transform="translate(' + x + ',' + y + ')" filter="url(#softShadow)">' +
+      '<rect x="0" y="0" width="174" height="26" rx="6" fill="' + bg + '" stroke="' + col + '" stroke-width="1.4"/>' +
+      bars +
+      '<text x="54" y="16.5" font-size="9.5" font-weight="700" fill="' + col + '">' + esc(lbl) + '</text></g>';
+  }
+
+  global.KD23285 = {
+    detectEmbed: detectEmbed,
+    Sound: Sound,
+    esc: esc,
+    shuffle: shuffle,
+    svgDefs: svgDefs,
+    svgRoomFrame: svgRoomFrame,
+    svgZoneArt: svgZoneArt,
+    svgChild: svgChild,
+    svgStaff: svgStaff,
+    svgChokeTester: svgChokeTester,
+    svgSoundMeter: svgSoundMeter,
+    svgHeroScene: svgHeroScene,
+    renderGlossaryButtons: renderGlossaryButtons,
+    formatDateNL: formatDateNL
+  };
+})(window);
+
+</script>
+<script>
+/* Oefening 3 (v3.0): Activiteit bijsturen als kind afhaakt - Rol P1 (25696, P1-K1-W4, KD p. 21) */
+(function (global) {
+  'use strict';
+  var U = global.KD23285;
+
+  var TERMS = {
+    sensitief: { label: 'Sensitieve responsiviteit', desc: 'Aansluiten op het waarneembare signaal van het kind op ooghoogte, met kalme erkenning.' },
+    autonomie: { label: 'Respect voor autonomie', desc: 'Het kind ruimte geven om zelf een passend alternatief of eigen werkwijze te kiezen.' },
+    p1grens: { label: 'Rolgrens P1 (25696)', desc: 'P1 voert het dagprogramma uit, stuurt direct bij en signaleert feitelijk — zonder zelfstandig ontwikkelplan of medische labels.' }
+  };
+
+  var VARIANTS = [
+    {
+      id: 'A',
+      label: 'Variant A · Verfactiviteit naast drukke bouwhoek',
+      roomName: 'De Zonnebloem · Dagprogramma',
+      child: { name: 'Daan (3 jr)', shirt: '#3B82A6', hair: '#6B4423', hairStyle: 'short', skin: '#F3C9A4' },
+      observation: 'Daan legt zijn kwast neer, legt zijn handen op zijn oren zodra naast de tafel hard met blokken wordt gegooid, en loopt naar het raam.',
+      floorplanCue: 'Verftafel staat dicht bij de bouwhoek; links bij het raam ligt een rustmat met prenten- en voelboeken.',
+      childAlternative: 'Daan kijkt naar jouw keuzebordje, wijst naar de rustmat en kiest zelf het voelboek met kleurkaarten.',
+      posStep: {
+        title: 'Positie & zichtlijn op de plattegrond',
+        prompt: 'Daan loopt weg naar het raam terwijl 5 kinderen doorgaan met verven. Klik een plek in de ruimte (of kies hieronder):',
+        options: [
+          {
+            id: 'gang', safe: false, ok: false, mapLabel: 'Plek 3 · Deur / gang', anchor: { x: 676, y: 344 },
+            text: 'Je loopt met Daan even de gang op voor rust en laat de vijf kinderen aan de verftafel zelfstandig doorgaan.',
+            staffPos: { x: 676, y: 344 }, childPos: { x: 610, y: 332 }, childMood: 'overwhelmed', childStatus: '⚠ Onveilig!',
+            cone: { points: '676,344 745,380 745,420', danger: true },
+            engagement: 25, safety: 15, group: 20,
+            feedback: '⚠ Veiligheidsblokkade: je laat jonge kinderen zonder toezicht achter met verf en water en verbreekt de zichtlijn. Herstel eerst je positie.',
+            hint: 'Blijf binnen de groepsruimte op een plek waar je zowel Daan als de kinderen aan tafel in beeld houdt.'
+          },
+          {
+            id: 'roepen', safe: true, ok: false, mapLabel: 'Plek 2 · Midden tafel', anchor: { x: 525, y: 206 },
+            text: 'Je blijft aan de verftafel zitten bij de andere vijf kinderen en spreekt Daan vanaf daar vriendelijk toe.',
+            staffPos: { x: 525, y: 206 }, childPos: { x: 112, y: 126 }, childMood: 'overwhelmed', childStatus: 'Draait zich weg',
+            cone: { points: '525,206 670,90 680,190', danger: false },
+            engagement: 22, safety: 85, group: 60,
+            feedback: 'Gevolg: Op afstand praten over het groepsgeluid heen geeft Daan geen rustige aansluiting; hij keert zijn rug toe.',
+            hint: 'Kom dichterbij op ooghoogte bij Daan zonder de rest van de groep uit het oog te verliezen.'
+          },
+          {
+            id: 'ooghoogte', safe: true, ok: true, mapLabel: 'Plek 1 · Raamzijde', anchor: { x: 222, y: 148 },
+            text: 'Je loopt naar het raam, hurkt op ooghoogte naast Daan en draait je schouders richting de hele groep.',
+            staffPos: { x: 222, y: 148 }, childPos: { x: 112, y: 126 }, childMood: 'caution', childStatus: 'Kijkt op',
+            cone: { points: '222,148 700,66 560,395', danger: false },
+            engagement: 62, safety: 100, group: 85,
+            feedback: '✓ Sterke P1-positie: rustige nabijheid op ooghoogte én open zichtkegel over de hele groep en het gangraam.'
+          }
+        ]
+      },
+      choiceBoardStep: {
+        title: 'Keuzebordje samenstellen (2 opties voor Daan)',
+        prompt: 'Je erkent het harde geluid op ooghoogte. Leg nu precies 2 passende spelopties op het keuzebordje voor Daan:',
+        cards: [
+          { id: 'cb_stempels', ok: true, short: 'Stempels rustige kant', text: 'Met dikke stempels verder schilderen aan het rustige uiteinde van de tafel.' },
+          { id: 'cb_voelboek', ok: true, short: 'Voelboek rustmat', text: 'Op de rustmat bij het raam zelf bladeren in het voelboek met kleurkaarten.' },
+          { id: 'cb_terug', ok: false, short: 'Werkje eerst afmaken', text: 'Samen terug naar dezelfde plek aan tafel om eerst rustig het schilderij af te maken.' },
+          { id: 'cb_kruk', ok: false, short: 'Even stil op krukje', text: 'Zonder spelmateriaal op een krukje naast het raam stil uitrusten tot de groep klaar is.' }
+        ]
+      },
+      groupStep: {
+        title: 'Uitvoering dagprogramma met kind én groep',
+        prompt: 'Daan kiest het voelboek op de rustmat. In de bouwhoek gooien twee kinderen opnieuw hard met blokken. Hoe handel je als P1?',
+        options: [
+          {
+            id: 'negeren_groep', safe: true, ok: false,
+            text: 'Je blijft het komende kwartier naast Daan op de mat lezen zodat hij zich volledig geborgen blijft voelen.',
+            staffPos: { x: 196, y: 148 }, childPos: { x: 112, y: 126 }, childMood: 'caution', childStatus: 'Groep onrustig',
+            cone: { points: '196,148 560,120 420,250', danger: false },
+            engagement: 65, safety: 80, group: 35,
+            feedback: 'Gevolg: Goedbedoeld voor Daan, maar de bouwhoek wordt steeds luider waardoor de rest van de groep én Daan onrustig worden.',
+            hint: 'Als P1 bewaak je tegelijk het individuele kind én de structuur in de rest van de groep.'
+          },
+          {
+            id: 'stoppen', safe: true, ok: false,
+            text: 'Je zet de blokkenkist direct weg aan de kant en laat de twee bouwkinderen rustig aan tafel aansluiten.',
+            staffPos: { x: 386, y: 318 }, childPos: { x: 112, y: 126 }, childMood: 'quiet_disengaged', childStatus: 'Gespannen sfeer',
+            cone: { points: '386,318 680,100 100,100', danger: false },
+            engagement: 42, safety: 90, group: 42,
+            feedback: 'Gevolg: De spelkans van de bouwkinderen wordt afgebroken en de groepstafel raakt juist nog drukker.',
+            hint: 'Spreek een kort anker af met Daan en begrens de bouwhoek concreet zonder het bouwspel te stoppen.'
+          },
+          {
+            id: 'balans', safe: true, ok: true,
+            text: 'Je geeft Daan het voelboek met een kort terugkom-anker en begeleidt de bouwhoek naar zacht bouwen op het kleed.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: 'Actief betrokken ✓',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 94, safety: 100, group: 95,
+            feedback: '✓ Sterke P1-uitvoering: Daan speelt zelfgekozen en betrokken op de rustmat én de bouwhoek speelt rustig door.'
+          }
+        ]
+      },
+      noteStep: {
+        title: 'P1-signaalstrook & rolgrens (25696)',
+        prompt: 'Na het ochtendprogramma rond je het moment af. Welke vervolgstap past precies binnen de rol van P1 (25696)?',
+        options: [
+          {
+            id: 'eigenplan', safe: false, ok: false,
+            text: 'Je werkt zelf een individueel prikkel-behandelplan uit en mailt dit vanavond aan ouders zodat zij direct handvatten hebben.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: '⚠ Rolgrens P1',
+            cone: { points: '318,232 680,82 95,120', danger: true },
+            engagement: 94, safety: 45, group: 95,
+            feedback: '⚠ Rol- & veiligheidsblokkade: het opstellen van een gespecialiseerd ontwikkel-/behandelplan buiten teamoverleg hoort niet bij P1. Herstel eerst je keuze.',
+            hint: 'P1 noteert feitelijk gedrag en wat hielp, en schakelt bij herhaling de collega/P2 in.'
+          },
+          {
+            id: 'niets', safe: true, ok: false,
+            text: 'Je laat een notitie achterwege omdat Daan na de aanpassing zelfstandig en tevreden heeft gespeeld.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: 'Niet gedeeld',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 94, safety: 90, group: 90,
+            feedback: 'Gevolg: Collega’s in de volgende dienst weten niet waardoor Daan afhaakte en welke rustige keuze hielp.',
+            hint: 'Leg de feitelijke observatie en de werkende aanpassing kort vast voor het team.'
+          },
+          {
+            id: 'feitelijk', safe: true, ok: true,
+            text: 'Je legt het gedrag bij blokkengeluid en het werkende alternatief vast in het kindvolgsysteem en stemt bij herhaling af met collega/P2.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: '✓ Compleet',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 96, safety: 100, group: 96,
+            feedback: '✓ Zuiver P1-handelen (25696): feitelijk, zonder medische labels en binnen de juiste taakverdeling met P2.'
+          }
+        ]
+      }
+    },
+    {
+      id: 'B',
+      label: 'Variant B · Puzzeltafel met materiaalconflict',
+      roomName: 'De Vlinder · Dagprogramma',
+      child: { name: 'Tess (3 jr)', shirt: '#9A6FB0', hair: '#7C4D2B', hairStyle: 'pigtails', skin: '#F4CEAD' },
+      observation: 'Tess schuift haar puzzelbord weg, kruist haar armen en loopt naar het raam nadat twee kinderen stukjes uit haar stapel wegpakken.',
+      floorplanCue: 'Drukke groepspuzzeltafel staat rechtsboven; links bij het raam is een rustige werkplek vrij met eigen sorteerbakjes.',
+      childAlternative: 'Tess kiest zelf vanaf jouw keuzebordje voor een eigen puzzelbakje aan de rustige raamplek.',
+      posStep: {
+        title: 'Positie & zichtlijn op de plattegrond',
+        prompt: 'Tess loopt boos weg naar het raam terwijl twee kinderen om puzzelstukjes trekken. Klik een plek in de ruimte:',
+        options: [
+          {
+            id: 'gang', safe: false, ok: false, mapLabel: 'Plek 3 · Deur / gang', anchor: { x: 676, y: 344 },
+            text: 'Je neemt Tess even mee naar de rustige gang om uit te huilen en laat de puzzeltafel kort zelf doorwerken.',
+            staffPos: { x: 676, y: 344 }, childPos: { x: 610, y: 332 }, childMood: 'overwhelmed', childStatus: '⚠ Onveilig!',
+            cone: { points: '676,344 745,380 745,420', danger: true },
+            engagement: 20, safety: 15, group: 15,
+            feedback: '⚠ Veiligheidsblokkade: je laat een lopend conflict in de groep zonder toezicht achter. Herstel eerst je positie binnen de ruimte.',
+            hint: 'Positioneer je binnen de ruimte op ooghoogte met open zichtlijn op de puzzeltafel.'
+          },
+          {
+            id: 'roepen', safe: true, ok: false, mapLabel: 'Plek 2 · Midden tafel', anchor: { x: 525, y: 206 },
+            text: 'Je blijft tussen de twee kinderen aan de puzzeltafel staan en vraagt Tess vanaf daar terug te komen.',
+            staffPos: { x: 525, y: 206 }, childPos: { x: 112, y: 126 }, childMood: 'overwhelmed', childStatus: 'Blijft boos',
+            cone: { points: '525,206 670,90 680,190', danger: false },
+            engagement: 25, safety: 85, group: 55,
+            feedback: 'Gevolg: Tess voelt zich op afstand niet gehoord en blijft met gekruiste armen bij het raam staan.',
+            hint: 'Sluit eerst rustig op ooghoogte bij Tess aan terwijl je de puzzeltafel in beeld houdt.'
+          },
+          {
+            id: 'ooghoogte', safe: true, ok: true, mapLabel: 'Plek 1 · Raamzijde', anchor: { x: 222, y: 148 },
+            text: 'Je loopt naar Tess bij het raam, zakt op ooghoogte en houdt met je gezicht richting tafel zicht op de groep.',
+            staffPos: { x: 222, y: 148 }, childPos: { x: 112, y: 126 }, childMood: 'caution', childStatus: 'Luistert',
+            cone: { points: '222,148 700,66 560,395', danger: false },
+            engagement: 62, safety: 100, group: 85,
+            feedback: '✓ Veilig en sensitief: open zichtkegel over de groep én directe erkenning op ooghoogte.'
+          }
+        ]
+      },
+      choiceBoardStep: {
+        title: 'Keuzebordje samenstellen (2 opties voor Tess)',
+        prompt: 'Tess zegt: "Zij pakken mijn stukjes af!" Leg precies 2 passende keuzes op het keuzebordje voor Tess:',
+        cards: [
+          { id: 'cb_bakje', ok: true, short: 'Eigen bakje raamplek', text: 'Met een eigen sorteerbakje rustig verder puzzelen aan de raamplek.' },
+          { id: 'cb_sorteer', ok: true, short: 'Houten sorteerblokken', text: 'Op de rustmat een eigen vormenreeks leggen met houten sorteerblokken.' },
+          { id: 'cb_samen', ok: false, short: 'Direct samen delen', text: 'Terug naar de grote tafel om eerst samen met de twee anderen de puzzel af te maken.' },
+          { id: 'cb_bank', ok: false, short: 'Even rustig wachten', text: 'Zonder spelmateriaal op de bank zitten uitrazen tot de puzzeltafel weer rustig is.' }
+        ]
+      },
+      groupStep: {
+        title: 'Uitvoering dagprogramma met kind én groep',
+        prompt: 'Tess kiest het eigen puzzelbakje aan de raamplek. Hoe begeleid je nu tegelijk de twee kinderen aan de grote tafel?',
+        options: [
+          {
+            id: 'alleen_tess', safe: true, ok: false,
+            text: 'Je blijft naast Tess meepuzzelen zodat ze merkt dat haar stukjes veilig zijn, en laat de grote tafel even uitzoeken hoe ze delen.',
+            staffPos: { x: 196, y: 148 }, childPos: { x: 112, y: 126 }, childMood: 'caution', childStatus: 'Groep botst',
+            cone: { points: '196,148 560,120 420,250', danger: false },
+            engagement: 65, safety: 80, group: 35,
+            feedback: 'Gevolg: Zonder begeleiding loopt het conflict aan de grote tafel opnieuw op.',
+            hint: 'Bied aan de grote tafel kort en concreet begeleiding bij samen spelen en vragen.'
+          },
+          {
+            id: 'opruimen', safe: true, ok: false,
+            text: 'Je bergt de puzzels op de grote tafel direct op en laat de twee kinderen voorlopig met een boekje op het kleed zitten.',
+            staffPos: { x: 386, y: 318 }, childPos: { x: 112, y: 126 }, childMood: 'quiet_disengaged', childStatus: 'Onrustige sfeer',
+            cone: { points: '386,318 680,100 100,100', danger: false },
+            engagement: 48, safety: 90, group: 45,
+            feedback: 'Gevolg: De twee kinderen leren niet hoe ze om stukjes kunnen vragen en de activiteit stopt voortijdig.',
+            hint: 'Geef ieders eigen stukjes een heldere plek en oefen kort het vragen.'
+          },
+          {
+            id: 'balans', safe: true, ok: true,
+            text: 'Je geeft Tess haar eigen bakje aan de raamplek en maakt aan de grote tafel heldere afspraken over eerst vragen voor je iets pakt.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: 'Actief betrokken ✓',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 94, safety: 100, group: 95,
+            feedback: '✓ Goede P1-uitvoering: Tess werkt geconcentreerd verder én de groep oefent sociaal samenspel.'
+          }
+        ]
+      },
+      noteStep: {
+        title: 'P1-signaalstrook & rolgrens (25696)',
+        prompt: 'Hoe rond je dit moment na het dagprogramma af binnen je rol als P1 (25696)?',
+        options: [
+          {
+            id: 'eigenplan', safe: false, ok: false,
+            text: 'Je noteert een vermoedelijk sociaal-emotioneel ontwikkelingsprobleem en vraagt zelf een extern observatietraject aan.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: '⚠ Rolgrens P1',
+            cone: { points: '318,232 680,82 95,120', danger: true },
+            engagement: 94, safety: 40, group: 95,
+            feedback: '⚠ Rol- & veiligheidsblokkade: geen labels toekennen en nooit zelfstandig extern verwijzen. Herstel je keuze.',
+            hint: 'Noteer concreet wat gebeurde en wat werkte, en bespreek bij herhaling met collega/P2.'
+          },
+          {
+            id: 'niets', safe: true, ok: false,
+            text: 'Je bespreekt het voorval alleen kort met Tess bij het opruimen, zonder iets over het eigen bakje te noteren voor collega’s.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: 'Niet gedeeld',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 94, safety: 90, group: 88,
+            feedback: 'Gevolg: Collega’s weten morgen niet dat een eigen sorteerbakje herhaling van conflicten voorkomt.',
+            hint: 'Deel feitelijke waarneming en werkende aanpassing via het teamoverzicht.'
+          },
+          {
+            id: 'feitelijk', safe: true, ok: true,
+            text: 'Je noteert feitelijk dat Tess bij het wegpakken afhaakte en met een eigen bakje betrokken bleef, en meldt herhaling bij collega/P2.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: '✓ Compleet',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 96, safety: 100, group: 96,
+            feedback: '✓ Zuiver P1-handelen (25696): feitelijk, zonder labels en goed afgestemd binnen het team.'
+          }
+        ]
+      }
+    },
+    {
+      id: 'C',
+      label: 'Variant C · Knipactiviteit overvraagt fijne motoriek',
+      roomName: 'De Kiekendief · Dagprogramma',
+      child: { name: 'Otis (3 jr)', shirt: '#2E7D6F', hair: '#5A3825', hairStyle: 'curls', skin: '#ECC09B' },
+      observation: 'Otis krijgt de kinderschaar niet open bij dik karton, schuift het papier weg en loopt zwijgend naar de vensterbank.',
+      floorplanCue: 'Knutseltafel rechtsboven heeft ook scheurpapier en grote lijmstiften; links bij het raam ligt de rustmat met bouwkaarten.',
+      childAlternative: 'Otis kiest vanaf jouw keuzebordje voor kleurig scheurpapier met een dikke lijmstift aan tafel.',
+      posStep: {
+        title: 'Positie & zichtlijn op de plattegrond',
+        prompt: 'Otis loopt stil weg van de knutseltafel terwijl 4 kinderen met scharen bezig zijn. Klik een plek in de ruimte:',
+        options: [
+          {
+            id: 'gang', safe: false, ok: false, mapLabel: 'Plek 3 · Deur / gang', anchor: { x: 676, y: 344 },
+            text: 'Je gaat met Otis op de bank in de hal praten en laat de vier kinderen kort met hun scharen verder knippen.',
+            staffPos: { x: 676, y: 344 }, childPos: { x: 610, y: 332 }, childMood: 'overwhelmed', childStatus: '⚠ Onveilig!',
+            cone: { points: '676,344 745,380 745,420', danger: true },
+            engagement: 20, safety: 10, group: 15,
+            feedback: '⚠ Veiligheidsblokkade: kinderen met scharen mogen nooit zonder direct toezicht achterblijven! Herstel direct je positie.',
+            hint: 'Blijf in de ruimte op ooghoogte bij Otis met volledig zicht op de knutseltafel.'
+          },
+          {
+            id: 'roepen', safe: true, ok: false, mapLabel: 'Plek 2 · Midden tafel', anchor: { x: 525, y: 206 },
+            text: 'Je blijft aan de knutseltafel zitten en roept vriendelijk dat Otis het gerust nog een keer mag proberen.',
+            staffPos: { x: 525, y: 206 }, childPos: { x: 112, y: 126 }, childMood: 'quiet_disengaged', childStatus: 'Blijft stil staan',
+            cone: { points: '525,206 670,90 680,190', danger: false },
+            engagement: 24, safety: 85, group: 65,
+            feedback: 'Gevolg: Otis blijft stil naar buiten staren; het materiaal sluit nog steeds niet aan bij zijn motoriek.',
+            hint: 'Sluit rustig op ooghoogte bij Otis aan binnen de open zichtlijn.'
+          },
+          {
+            id: 'ooghoogte', safe: true, ok: true, mapLabel: 'Plek 1 · Raamzijde', anchor: { x: 222, y: 148 },
+            text: 'Je loopt naar Otis bij het raam, hurkt op ooghoogte en houdt de knutseltafel met scharen volledig in zicht.',
+            staffPos: { x: 222, y: 148 }, childPos: { x: 112, y: 126 }, childMood: 'caution', childStatus: 'Kijkt op',
+            cone: { points: '222,148 700,66 560,395', danger: false },
+            engagement: 62, safety: 100, group: 88,
+            feedback: '✓ Veilig en sensitief: directe nabijheid bij Otis én volledig toezicht op de knutseltafel met scharen.'
+          }
+        ]
+      },
+      choiceBoardStep: {
+        title: 'Keuzebordje samenstellen (2 opties voor Otis)',
+        prompt: 'Je benoemt dat het dikke karton lastig te knippen was. Leg 2 passende keuzes op het keuzebordje voor Otis:',
+        cards: [
+          { id: 'cb_scheuren', ok: true, short: 'Scheurpapier & lijm', text: 'Kleurig papier scheuren en plakken met een dikke lijmstift aan het rustige tafeluiteinde.' },
+          { id: 'cb_kaarten', ok: true, short: 'Bouwkaarten rustmat', text: 'Op de rustmat een eigen figuur leggen met grote houten vormen en bouwkaarten.' },
+          { id: 'cb_over', ok: false, short: 'Ik knip het voor je', text: 'Terug aan tafel waarbij jij het dikke karton voor Otis uitknipt terwijl hij rustig toekijkt.' },
+          { id: 'cb_wacht', ok: false, short: 'Stil op mat wachten', text: 'Even zonder spelmateriaal rustig op de mat blijven zitten tot iedereen klaar is met knippen.' }
+        ]
+      },
+      groupStep: {
+        title: 'Uitvoering dagprogramma met kind én groep',
+        prompt: 'Otis kiest het scheurpapier en schuift weer aan. Hoe rond je de begeleiding van hem en de knippende kinderen praktisch af?',
+        options: [
+          {
+            id: 'alleen_otis', safe: true, ok: false,
+            text: 'Je blijft continu hand-over-hand samen met Otis plakken terwijl de andere kinderen zelf met hun scharen rond de tafel lopen.',
+            staffPos: { x: 196, y: 148 }, childPos: { x: 112, y: 126 }, childMood: 'caution', childStatus: 'Onveilig lopen',
+            cone: { points: '196,148 560,120 420,250', danger: false },
+            engagement: 60, safety: 45, group: 35,
+            feedback: 'Gevolg: Rondlopen met scharen is onveilig en Otis krijgt minder ruimte om het zelf te proberen.',
+            hint: 'Laat Otis zelfstandig scheuren/plakken en bewaak actief de veilige schaarafspraak aan tafel.'
+          },
+          {
+            id: 'alle_scharen_weg', safe: true, ok: false,
+            text: 'Je haalt bij alle kinderen de scharen weg en laat de hele groep uitsluitend scheuren zodat niemand achterblijft.',
+            staffPos: { x: 386, y: 318 }, childPos: { x: 112, y: 126 }, childMood: 'quiet_disengaged', childStatus: 'Minder uitdaging',
+            cone: { points: '386,318 680,100 100,100', danger: false },
+            engagement: 55, safety: 95, group: 50,
+            feedback: 'Gevolg: Oudere kinderen verliezen hun passende uitdaging terwijl gedifferentieerd werken juist mogelijk is.',
+            hint: 'Bied op maat: scheurpapier voor Otis en veilig zittend knippen voor de andere kinderen.'
+          },
+          {
+            id: 'balans', safe: true, ok: true,
+            text: 'Je legt dun scheurpapier en een dikke lijmstift bij Otis zodat hij zelf aan de slag kan, en herhaalt de afspraak zittend knippen aan tafel.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: 'Actief betrokken ✓',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 95, safety: 100, group: 95,
+            feedback: '✓ Uitstekende P1-uitvoering: Otis doet zelfstandig en betrokken mee én de veiligheid met scharen blijft geborgd.'
+          }
+        ]
+      },
+      noteStep: {
+        title: 'P1-signaalstrook & rolgrens (25696)',
+        prompt: 'Hoe leg je dit moment na afloop vast binnen jouw rol als P1 (25696)?',
+        options: [
+          {
+            id: 'eigenplan', safe: false, ok: false,
+            text: 'Je noteert een motorische achterstand en zet zelf een wekelijks fysio-oefenschema op voor thuis met de ouders.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: '⚠ Rolgrens P1',
+            cone: { points: '318,232 680,82 95,120', danger: true },
+            engagement: 95, safety: 40, group: 95,
+            feedback: '⚠ Rol- & veiligheidsblokkade: stel geen motorische diagnose en maak als P1 geen behandelplan voor thuis. Herstel je keuze.',
+            hint: 'Noteer concreet welk materiaal werkte en bespreek herhaalde signalen met collega/P2.'
+          },
+          {
+            id: 'niets', safe: true, ok: false,
+            text: 'Je ruimt alles op zonder iets vast te leggen omdat Otis uiteindelijk toch een mooi werkje heeft geplakt.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: 'Niet gedeeld',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 95, safety: 90, group: 88,
+            feedback: 'Gevolg: Bij de volgende knutselactiviteit krijgt Otis opnieuw te dik karton waardoor hij weer afhaakt.',
+            hint: 'Noteer feitelijk welk materiaal te zwaar was en waarmee Otis zelfstandig aanhaakte.'
+          },
+          {
+            id: 'feitelijk', safe: true, ok: true,
+            text: 'Je noteert feitelijk dat dik karton met schaar niet lukte en Otis met scheurpapier en lijm actief meedeed, en stemt bij herhaling af met P2.',
+            staffPos: { x: 318, y: 232 }, childPos: { x: 112, y: 126 }, childMood: 'engaged', childStatus: '✓ Compleet',
+            cone: { points: '318,232 680,82 95,120', danger: false },
+            engagement: 96, safety: 100, group: 96,
+            feedback: '✓ Zuiver P1-handelen (25696): feitelijk, zonder labels en direct bruikbaar voor collega’s en P2.'
+          }
+        ]
+      }
+    }
+  ];
+
+  function mount(rootEl, opts) {
+    opts = opts || {};
+    var variantIndex = opts.variantIndex || 0;
+    var state = {};
+
+    function initVariant(idx) {
+      variantIndex = idx % VARIANTS.length;
+      var v = VARIANTS[variantIndex];
+      var seed = (variantIndex + 1) * 5107 + (Date.now() % 83);
+      state = {
+        variant: v,
+        stepIdx: 0, // 0=pos, 1=choiceBoard (pick 2!), 2=group, 3=note
+        posOpts: U.shuffle(v.posStep.options, seed + 11),
+        boardCards: U.shuffle(v.choiceBoardStep.cards, seed + 29),
+        pickedBoard: [],
+        groupOpts: U.shuffle(v.groupStep.options, seed + 47),
+        noteOpts: U.shuffle(v.noteStep.options, seed + 71),
+        chosenOpt: null,
+        stepPassed: false,
+        safetyBlocked: false,
+        staffPos: { x: 380, y: 224 },
+        childPos: { x: 112, y: 126 },
+        childMood: 'overwhelmed',
+        childStatus: 'Haakt af',
+        cone: null,
+        engagement: 25,
+        safety: 90,
+        group: 70,
+        stepFaults: { 0: 0, 1: 0, 2: 0, 3: 0 },
+        mistakes: 0,
+        safetyBlocks: 0,
+        feedback: {
+          type: 'info',
+          title: 'Stap 1 · Kies een positie in de speelruimte en bekijk je zichtlijn',
+          text: v.child.name + ' haakt af. Klik op één van de drie plekken in de plattegrond (of hieronder) en controleer direct welke kinderen in je zichtkegel blijven.'
+        },
+        showHint: false,
+        activeTerm: null,
+        zoomed: false,
+        done: false
+      };
+      render();
+    }
+
+    function pickSingleOpt(stepList, optId) {
+      var opt = stepList.find(function (o) { return o.id === optId; });
+      if (!opt) return;
+      state.chosenOpt = optId;
+      state.staffPos = opt.staffPos;
+      state.childPos = opt.childPos;
+      state.childMood = opt.childMood;
+      state.childStatus = opt.childStatus;
+      state.cone = opt.cone || null;
+      state.engagement = opt.engagement;
+      state.safety = opt.safety;
+      state.group = opt.group;
+      state.showHint = false;
+
+      if (!opt.safe) {
+        state.safetyBlocked = true; state.stepPassed = false;
+        state.mistakes++; state.stepFaults[state.stepIdx]++; state.safetyBlocks++;
+        state.feedback = { type: 'danger', title: '⚠ Veiligheidsblokkade — herstel eerst', text: opt.feedback, hint: opt.hint };
+        U.Sound.play('danger');
+      } else if (!opt.ok) {
+        state.safetyBlocked = false; state.stepPassed = false;
+        state.mistakes++; state.stepFaults[state.stepIdx]++;
+        state.feedback = { type: 'warn', title: '! Bekijk het zichtbare gevolg en herstel', text: opt.feedback, hint: opt.hint };
+        U.Sound.play('warn');
+      } else {
+        state.safetyBlocked = false; state.stepPassed = true;
+        state.feedback = { type: 'ok', title: '✓ Passende P1-uitvoering', text: opt.feedback };
+        U.Sound.play('ok');
+      }
+      render();
+    }
+
+    function verifyChoiceBoard() {
+      if (state.pickedBoard.length !== 2) {
+        state.feedback = { type: 'warn', title: '! Leg precies 2 opties op het keuzebordje', text: 'Selecteer twee spelopties die je op ooghoogte aan ' + state.variant.child.name + ' voorlegt.' };
+        U.Sound.play('warn');
+        render();
+        return;
+      }
+      var picked = state.pickedBoard.map(function (id) { return state.variant.choiceBoardStep.cards.find(function (c) { return c.id === id; }); });
+      var allOk = picked.every(function (c) { return c && c.ok; });
+      state.showHint = false;
+      if (allOk) {
+        state.stepPassed = true;
+        state.childMood = 'engaged';
+        state.childStatus = 'Kiest zelf! ✓';
+        state.engagement = 86;
+        state.safety = 100;
+        state.group = 90;
+        state.feedback = {
+          type: 'ok',
+          title: '✓ Sterk keuzebordje — ' + state.variant.child.name + ' kiest zelf een passend alternatief!',
+          text: state.variant.childAlternative + ' Respect voor autonomie zorgt voor echte betrokkenheid.'
+        };
+        U.Sound.play('ok');
+      } else {
+        state.stepPassed = false;
+        state.mistakes++;
+        state.stepFaults[1]++;
+        state.childPos = { x: 492, y: 124 };
+        state.staffPos = { x: 374, y: 162 };
+        state.childMood = 'quiet_disengaged';
+        state.childStatus = 'Stil, afgehaakt';
+        state.engagement = 18;
+        state.feedback = {
+          type: 'warn',
+          title: '! Keuzebordje bevat dwang, overnemen of wachten zonder spel',
+          text: 'Gevolg: ' + state.variant.child.name + ' wordt stil en kijkt weg. Let op: een rustig, stil kind is géén succescriterium — bied twee aantrekkelijke, haalbare spelopties.',
+          hint: 'Combineer één aangepaste variant van de activiteit met één volwaardig rustig alternatief op de rustmat.'
+        };
+        U.Sound.play('warn');
+      }
+      render();
+    }
+
+    function nextStep() {
+      if (!state.stepPassed || state.safetyBlocked) return;
+      if (state.stepIdx < 3) {
+        state.stepIdx++;
+        state.chosenOpt = null;
+        state.stepPassed = false;
+        state.showHint = false;
+        var titles = [state.variant.posStep.title, state.variant.choiceBoardStep.title, state.variant.groupStep.title, state.variant.noteStep.title];
+        var prompts = [state.variant.posStep.prompt, state.variant.choiceBoardStep.prompt, state.variant.groupStep.prompt, state.variant.noteStep.prompt];
+        state.feedback = { type: 'info', title: 'Stap ' + (state.stepIdx + 1) + ' · ' + titles[state.stepIdx], text: prompts[state.stepIdx] };
+        U.Sound.play('step');
+      } else {
+        state.done = true;
+        state.feedback = {
+          type: 'ok',
+          title: '✓ P1-uitvoering geslaagd (' + state.variant.child.name + ')',
+          text: state.variant.childAlternative + ' Je bewaarde de zichtlijn, bood twee passende keuzes en meldde feitelijk binnen de P1-rol (25696).'
+        };
+        if (opts.onProgress) opts.onProgress({ done: true, mistakes: state.mistakes, variant: state.variant.id });
+      }
+      render();
+    }
+
+    function renderSvg() {
+      var v = state.variant;
+      var parts = [U.svgRoomFrame({ roomName: v.roomName, showWindowCone: !state.safetyBlocked })];
+
+      parts.push(U.svgZoneArt('rust', 34, 58, 224, 152, { label: 'Rustmat · Voelboeken', hasQuietMat: true }));
+      parts.push(U.svgZoneArt('tafel', 446, 58, 280, 152, { label: 'Activiteitentafel (groep)' }));
+      parts.push(U.svgZoneArt('bouw', 240, 268, 270, 140, { label: 'Bouw- & spelzone' }));
+
+      if (state.safetyBlocked && state.stepIdx === 0) {
+        parts.push('<rect x="446" y="58" width="280" height="152" rx="12" fill="#FEE2E2" fill-opacity="0.55" stroke="#DC2626" stroke-width="3" class="svg-pulse"/>');
+        parts.push('<rect x="486" y="114" width="200" height="30" rx="6" fill="#991B1B"/><text x="586" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">⚠ Groep zonder toezicht!</text>');
+      }
+
+      // Neutral clickable anchors in Step 1 (NO giveaway labels!)
+      if (state.stepIdx === 0 && !state.done) {
+        v.posStep.options.forEach(function (o) {
+          var isSel = state.chosenOpt === o.id;
+          var col = isSel ? (o.ok ? '#16A34A' : '#DC2626') : '#334155';
+          parts.push('<g class="svg-hit" tabindex="0" role="button" data-svg-opt="' + o.id + '" aria-label="Kies ' + U.esc(o.mapLabel) + '" transform="translate(' + o.anchor.x + ',' + o.anchor.y + ')">' +
+            '<circle cx="0" cy="0" r="20" fill="#FFFFFF" fill-opacity="0.94" stroke="' + col + '" stroke-width="2.4" stroke-dasharray="' + (isSel ? 'none' : '4 3') + '"/>' +
+            '<circle cx="0" cy="0" r="5.5" fill="' + col + '"/>' +
+            '<rect x="-54" y="23" width="108" height="18" rx="4" fill="' + col + '"/>' +
+            '<text x="0" y="35" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FFFFFF">' + U.esc(o.mapLabel) + '</text></g>');
+        });
+      }
+
+      // Live visual Choice Board shown in Step 2 (top-left below rustmat)
+      if (state.stepIdx === 1 && state.pickedBoard.length > 0) {
+        var pickedLabels = state.pickedBoard.map(function (id) {
+          var c = v.choiceBoardStep.cards.find(function (x) { return x.id === id; });
+          return c ? c.short : '';
+        });
+        parts.push('<g transform="translate(34, 240)" filter="url(#softShadow)">' +
+          '<rect x="0" y="0" width="186" height="84" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>' +
+          '<rect x="8" y="8" width="170" height="18" rx="4" fill="#1D4ED8"/><text x="93" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Keuzebordje (' + pickedLabels.length + '/2)</text>' +
+          '<text x="14" y="45" font-size="9" font-weight="600" fill="#1E293B">1. ' + U.esc(pickedLabels[0] || '…') + '</text>' +
+          '<text x="14" y="65" font-size="9" font-weight="600" fill="#1E293B">2. ' + U.esc(pickedLabels[1] || '…') + '</text></g>');
+      }
+
+      parts.push(U.svgChild({
+        x: 646, y: 126, name: 'Groep', shirt: '#64748B', hair: '#475569', hairStyle: 'bob', skin: '#EBC29F',
+        mood: state.group >= 75 ? 'engaged' : 'caution', status: state.group >= 75 ? 'Loopt door' : 'Onrustig'
+      }));
+      parts.push(U.svgChild({
+        x: state.childPos.x, y: state.childPos.y, name: v.child.name,
+        shirt: v.child.shirt, hair: v.child.hair, hairStyle: v.child.hairStyle, skin: v.child.skin,
+        mood: state.childMood, status: state.childStatus
+      }));
+      parts.push(U.svgStaff(state.staffPos.x, state.staffPos.y, 'Jij (P1)', 'P1', state.cone));
+
+      return '<svg viewBox="0 0 760 440" role="img" aria-label="Interactieve groepsscène tijdens het dagprogramma">' + parts.join('') + '</svg>';
+    }
+
+    function meterColor(val) { return val >= 75 ? '#16A34A' : (val >= 50 ? '#D97706' : '#DC2626'); }
+
+    function render() {
+      var v = state.variant;
+      var fb = state.feedback;
+      var pct = state.done ? 100 : Math.round((state.stepIdx / 4) * 100);
+      var stepMeta = [v.posStep.title, v.choiceBoardStep.title, v.groupStep.title, v.noteStep.title];
+
+      var meters = '<div class="meter-grid">' +
+        '<div class="meter-item"><div class="meter-label"><span>Betrokkenheid ' + U.esc(v.child.name.split(' ')[0]) + '</span><span>' + state.engagement + '%</span></div><div class="meter-track"><div class="meter-fill" style="width:' + state.engagement + '%;background:' + meterColor(state.engagement) + '"></div></div></div>' +
+        '<div class="meter-item"><div class="meter-label"><span>Veiligheid &amp; zichtlijn</span><span>' + state.safety + '%</span></div><div class="meter-track"><div class="meter-fill" style="width:' + state.safety + '%;background:' + meterColor(state.safety) + '"></div></div></div>' +
+        '<div class="meter-item"><div class="meter-label"><span>Groepsverloop</span><span>' + state.group + '%</span></div><div class="meter-track"><div class="meter-fill" style="width:' + state.group + '%;background:' + meterColor(state.group) + '"></div></div></div>' +
+        '</div>';
+
+      var trayHtml = '';
+      if (state.done) {
+        trayHtml = '<div class="card" style="box-shadow:none;padding:12px;border-color:var(--status-ok-border);background:var(--status-ok-bg)">' +
+          '<h3 style="margin:0 0 6px;color:var(--status-ok)">✓ P1-uitvoering geslaagd (' + U.esc(v.child.name) + ')</h3>' +
+          '<p style="margin:0 0 8px;font-size:0.89rem">' + U.esc(v.childAlternative) + '</p>' +
+          '<ul style="margin:0 0 10px;padding-left:18px;font-size:0.86rem">' +
+          '<li>Open zichtlijn-kegel en groepsveiligheid bewaard.</li>' +
+          '<li>Zelf een 2-opties-keuzebordje samengesteld met ruimte voor een passend alternatief.</li>' +
+          '<li>Feitelijk gesignaleerd binnen de P1-rol (25696), zonder medische labels of eigen behandelplan.</li></ul>' +
+          '<button type="button" class="btn btn-primary" data-restart="1">↻ Opnieuw met andere afhaaksituatie (Variant ' + VARIANTS[(variantIndex + 1) % VARIANTS.length].id + ')</button></div>';
+      } else if (state.stepIdx === 1) {
+        trayHtml = '<h3 style="margin:0 0 5px;font-size:0.95rem">Stap 2 · ' + U.esc(v.choiceBoardStep.title) + ' (' + state.pickedBoard.length + '/2)</h3>' +
+          '<p style="margin:0 0 9px;font-size:0.86rem;color:var(--text-muted)">' + U.esc(v.choiceBoardStep.prompt) + '</p>' +
+          '<div class="choice-list">' + state.boardCards.map(function (c) {
+            var p = state.pickedBoard.indexOf(c.id) !== -1;
+            return '<button type="button" class="choice-btn ' + (p ? 'selected' : '') + '" data-cb="' + c.id + '" aria-pressed="' + p + '">' +
+              '<span class="choice-marker">' + (p ? '✓' : '+') + '</span><span>' + U.esc(c.text) + '</span></button>';
+          }).join('') + '</div>' +
+          '<div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="btn btn-primary" data-ver-cb="1">Leg keuzebordje voor aan ' + U.esc(v.child.name.split(' ')[0]) + '</button>' +
+          (state.stepPassed ? '<button type="button" class="btn btn-primary" data-next="1">Volgende beroepshandeling →</button>' : '') +
+          '</div>';
+      } else {
+        var curOpts = state.stepIdx === 0 ? state.posOpts : (state.stepIdx === 2 ? state.groupOpts : state.noteOpts);
+        var curPrompt = state.stepIdx === 0 ? v.posStep.prompt : (state.stepIdx === 2 ? v.groupStep.prompt : v.noteStep.prompt);
+        trayHtml = '<h3 style="margin:0 0 5px;font-size:0.95rem">Stap ' + (state.stepIdx + 1) + ' · ' + U.esc(stepMeta[state.stepIdx]) + '</h3>' +
+          '<p style="margin:0 0 9px;font-size:0.86rem;color:var(--text-muted)">' + U.esc(curPrompt) + '</p>' +
+          '<div class="choice-list">' + curOpts.map(function (o, i) {
+            var isSel = state.chosenOpt === o.id;
+            var cls = isSel ? (o.ok ? 'choice-btn selected marked-ok' : 'choice-btn selected marked-err') : 'choice-btn';
+            return '<button type="button" class="' + cls + '" data-opt="' + o.id + '"><span class="choice-marker">' + (i + 1) + '</span><span>' + U.esc(o.text) + '</span></button>';
+          }).join('') + '</div>' +
+          '<div style="margin-top:11px"><button type="button" class="btn btn-primary" data-next="1" ' + ((state.stepPassed && !state.safetyBlocked) ? '' : 'disabled') + '>' +
+          (state.stepIdx < 3 ? 'Volgende beroepshandeling →' : 'Oefening afronden ✓') + '</button></div>';
+      }
+
+      rootEl.innerHTML = '' +
+        '<div class="cockpit ' + (state.zoomed ? 'is-zoomed' : '') + '">' +
+        '<div class="cockpit-left">' +
+        '<div class="live-banner live-banner-' + fb.type + ' feedback-box" role="status" aria-live="polite">' +
+        '<div class="live-banner-head"><span>' + U.esc(fb.title) + '</span>' +
+        (fb.hint ? '<button type="button" class="btn btn-sm" data-toggle-hint="1">' + (state.showHint ? 'Verberg hint' : '💡 Hint') + '</button>' : '') +
+        '</div><div class="live-banner-body">' + U.esc(fb.text) + '</div>' +
+        (fb.hint && state.showHint ? '<div class="hint-box"><strong>Hint:</strong> ' + U.esc(fb.hint) + '</div>' : '') +
+        '</div>' +
+        '<div class="workbench">' +
+        '<div class="workbench-bar">' +
+        '<span class="workbench-title">👁 Live groepsscène · ' + U.esc(v.roomName) + '</span>' +
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
+        '<span class="badge badge-p1">P1-K1-W4 · KD p. 21 · 25696</span>' +
+        '<button type="button" class="btn btn-sm" data-zoom="1" aria-pressed="' + state.zoomed + '">' + (state.zoomed ? '⤡ Normaal' : '⤢ Vergroten') + '</button>' +
+        '</div></div>' +
+        '<div class="workbench-svg-wrap">' + renderSvg() + meters + '</div>' +
+        '<div class="workbench-tray">' + trayHtml + '</div>' +
+        '</div></div>' +
+        '<aside class="cockpit-right">' +
+        '<div class="side-card task-banner">' +
+        '<div class="side-kicker"><span>OPDRACHT · P1 (25696 · NIV. 3)</span><span>' + U.esc(v.label) + '</span></div>' +
+        '<h2>Bijsturen bij afhaken als P1</h2>' +
+        '<p>Werk als Pedagogisch medewerker kinderopvang: kies een veilige positie, stel een keuzebordje van 2 opties samen, begeleid de groep en signaleer binnen je P1-rol.</p>' +
+        '<div class="obs-mini-list">' +
+        '<div class="obs-mini"><strong>Observatie (' + U.esc(v.child.name) + ')</strong><span>' + U.esc(v.observation) + '</span></div>' +
+        '<div class="obs-mini"><strong>Plattegrond</strong><span>' + U.esc(v.floorplanCue) + '</span></div>' +
+        '</div></div>' +
+        '<div class="side-card">' +
+        '<div class="side-kicker"><span>VOORTGANG</span><span>' + (state.done ? 4 : state.stepIdx) + ' / 4 · Fouten: ' + state.mistakes + '</span></div>' +
+        '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div>' +
+        '<ul class="checklist">' +
+        stepMeta.map(function (title, i) {
+          var cls = (state.done || i < state.stepIdx) ? 'done' : (i === state.stepIdx ? 'active' : '');
+          var f = state.stepFaults[i];
+          return '<li class="check-row ' + cls + '"><span class="check-left"><span class="check-icon">' + ((state.done || i < state.stepIdx) ? '✓' : (i + 1)) + '</span>' + U.esc(title) + '</span>' +
+            (f > 0 ? '<span class="badge badge-warn">' + f + ' fout' + (f > 1 ? 'en' : '') + '</span>' : '') + '</li>';
+        }).join('') +
+        '</ul>' +
+        '<div style="margin-top:10px"><button type="button" class="btn btn-sm" data-restart="1" style="width:100%">↻ Opnieuw (andere variant)</button></div>' +
+        '</div>' +
+        '<div class="safety-card"><strong>⚠ Veiligheid</strong><br>Laat de groep nooit onbeheerd · Open zichtlijn (vier-ogen) · Geen medische labels · Lokale afspraken via docent.</div>' +
+        '<div class="side-card"><div class="side-kicker"><span>VAKTAAL (KLIK VOOR UITLEG)</span></div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' + U.renderGlossaryButtons(TERMS, state.activeTerm) + '</div>' +
+        (state.activeTerm ? '<div class="term-popover"><strong>' + U.esc(TERMS[state.activeTerm].label) + ':</strong> ' + U.esc(TERMS[state.activeTerm].desc) + '</div>' : '') +
+        '</div></aside></div>';
+
+      bindEvents();
+    }
+
+    function bindEvents() {
+      rootEl.querySelectorAll('[data-restart]').forEach(function (b) { b.onclick = function () { initVariant(variantIndex + 1); }; });
+      var zm = rootEl.querySelector('[data-zoom]');
+      if (zm) zm.onclick = function () { state.zoomed = !state.zoomed; render(); };
+      var th = rootEl.querySelector('[data-toggle-hint]');
+      if (th) th.onclick = function () { state.showHint = !state.showHint; render(); };
+      rootEl.querySelectorAll('[data-term]').forEach(function (b) {
+        b.onclick = function () { var k = b.getAttribute('data-term'); state.activeTerm = (state.activeTerm === k) ? null : k; render(); };
+      });
+      rootEl.querySelectorAll('[data-opt], [data-svg-opt]').forEach(function (b) {
+        var attr = b.hasAttribute('data-opt') ? 'data-opt' : 'data-svg-opt';
+        var id = b.getAttribute(attr);
+        var list = state.stepIdx === 0 ? state.variant.posStep.options : (state.stepIdx === 2 ? state.variant.groupStep.options : state.variant.noteStep.options);
+        b.onclick = function () { pickSingleOpt(list, id); };
+        b.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSingleOpt(list, id); } };
+      });
+      rootEl.querySelectorAll('[data-cb]').forEach(function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-cb');
+          var i = state.pickedBoard.indexOf(id);
+          if (i !== -1) state.pickedBoard.splice(i, 1);
+          else { if (state.pickedBoard.length >= 2) state.pickedBoard.shift(); state.pickedBoard.push(id); }
+          state.stepPassed = false;
+          U.Sound.play('step');
+          render();
+        };
+      });
+      var vcb = rootEl.querySelector('[data-ver-cb]');
+      if (vcb) vcb.onclick = verifyChoiceBoard;
+      var nb = rootEl.querySelector('[data-next]');
+      if (nb) nb.onclick = nextStep;
+    }
+
+    initVariant(variantIndex);
+  }
+
+  global.KD23285_GAMES = global.KD23285_GAMES || {};
+  global.KD23285_GAMES.g3 = { mount: mount };
+})(window);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  window.KD23285.detectEmbed();
+  var sb = document.getElementById('sound-toggle');
+  if (sb) sb.onclick = function () { window.KD23285.Sound.toggle(sb); };
+  var root = document.getElementById('game-root');
+  window.KD23285_GAMES['g3'].mount(root, {
+    logoUrl: 'data:image/png;base64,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'
+  });
+})();
+</script>
+</body>
+</html>
